@@ -134,12 +134,13 @@ export default async function handler(
     return;
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const groqApiKey = process.env.GROQ_API_KEY;
+  const geminiApiKey = process.env.GEMINI_API_KEY;
 
-  if (!apiKey) {
+  if (!groqApiKey && !geminiApiKey) {
     response.status(503).json({
       error:
-        "GEMINI_API_KEY is not configured. The template action plan is still available.",
+        "Neither GROQ_API_KEY nor GEMINI_API_KEY is configured. The template action plan is still available.",
     });
     return;
   }
@@ -159,53 +160,95 @@ export default async function handler(
   const finding = validation.finding;
 
   try {
-    const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
-    const geminiResponse = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
+    let text = "";
+    let source: "groq" | "gemini" = "gemini";
+
+    if (groqApiKey) {
+      source = "groq";
+      const model = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile";
+      const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
+          Authorization: `Bearer ${groqApiKey}`,
         },
         body: JSON.stringify({
-          contents: [
+          model,
+          messages: [
+            {
+              role: "system",
+              content: "You are generating an operational remediation plan for WorkLeak EX. Return strict JSON only matching the requested schema.",
+            },
             {
               role: "user",
-              parts: [
-                {
-                  text: buildPrompt(finding),
-                },
-              ],
+              content: buildPrompt(finding),
             },
           ],
-          generationConfig: {
-            temperature: 0.35,
-            responseMimeType: "application/json",
-          },
+          response_format: { type: "json_object" },
+          temperature: 0.35,
         }),
-      },
-    );
-
-    if (!geminiResponse.ok) {
-      response.status(502).json({
-        error: `Gemini returned ${geminiResponse.status}. Template plan remains available.`,
       });
-      return;
+
+      if (!groqResponse.ok) {
+        response.status(502).json({
+          error: `Groq returned ${groqResponse.status}. Template plan remains available.`,
+        });
+        return;
+      }
+
+      const groqJson = (await groqResponse.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+      text = groqJson.choices?.[0]?.message?.content?.trim() ?? "";
+    } else if (geminiApiKey) {
+      const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+      const geminiResponse = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": geminiApiKey,
+          },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: buildPrompt(finding),
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              temperature: 0.35,
+              responseMimeType: "application/json",
+            },
+          }),
+        },
+      );
+
+      if (!geminiResponse.ok) {
+        response.status(502).json({
+          error: `Gemini returned ${geminiResponse.status}. Template plan remains available.`,
+        });
+        return;
+      }
+
+      const geminiJson = (await geminiResponse.json()) as GeminiResponse;
+      text =
+        geminiJson.candidates?.[0]?.content?.parts
+          ?.map((part) => part.text ?? "")
+          .join("\n")
+          .trim() ?? "";
     }
 
-    const geminiJson = (await geminiResponse.json()) as GeminiResponse;
-    const text =
-      geminiJson.candidates?.[0]?.content?.parts
-        ?.map((part) => part.text ?? "")
-        .join("\n")
-        .trim() ?? "";
-
-    const parsedPlan = parsePlan(text, finding);
+    const parsedPlan = parsePlan(text, finding, source);
     response.status(200).json(parsedPlan);
   } catch {
     response.status(500).json({
-      error: "Gemini plan could not be generated. Template plan remains available.",
+      error: "AI plan could not be generated. Template plan remains available.",
     });
   }
 }
@@ -243,19 +286,19 @@ function buildPrompt(finding: FindingPayload) {
   ].join("\n");
 }
 
-function parsePlan(text: string, finding: FindingPayload) {
+function parsePlan(text: string, finding: FindingPayload, source: "groq" | "gemini" = "gemini") {
   try {
     const parsed = JSON.parse(stripCodeFence(text)) as GeminiPlanDraft;
 
     return {
-      source: "gemini",
+      source,
       plan: normalizePlan(parsed, finding),
     };
   } catch {
     return {
       source: "template-fallback",
       warning:
-        "Gemini returned non-JSON text, so WorkLeak used a safe fallback plan.",
+        `${source === "groq" ? "Groq" : "Gemini"} returned non-JSON text, so WorkLeak used a safe fallback plan.`,
       rawSummary: text.slice(0, 800),
       plan: buildFallbackPlan(finding, text),
     };

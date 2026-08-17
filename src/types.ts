@@ -1,5 +1,10 @@
 export type DataType = "tickets" | "meetings" | "pullRequests";
 
+export * from "./types/agent";
+export * from "./types/mcp";
+export * from "./types/freshworks";
+export * from "./types/memory";
+
 export type LeakCategory =
   | "Long wait time"
   | "Too many handoffs"

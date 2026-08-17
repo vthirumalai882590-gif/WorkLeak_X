@@ -1,126 +1,165 @@
-# WorkLeak
+# WorkLeak EX
 
-WorkLeak is an internal operations intelligence tool that helps teams find where work is leaking time and money.
+**Autonomous Employee Experience Intelligence & Action Platform**  
+*Built for The Great Agent Hackathon — Track 1: Customer & Employee Experience*
 
-It scans workflow data from tickets, meetings, and pull requests, identifies high-friction patterns, estimates their business cost, and turns the highest-impact leaks into practical action plans.
+---
 
-## Why WorkLeak Was Created
+## 1. Product Overview
 
-WorkLeak was created from a simple but expensive question:
+Organizations operate through fragmented, siloed tools—**Freshservice, Freshdesk, Jira, GitHub, Slack, and Google Calendar**. When processes stall, employees suffer in silence, losing productive hours to queue delays, ping-pong handoffs, and meeting drag.
 
-> Why do we keep doing this manually?
+**WorkLeak** is the underlying workplace friction intelligence engine that detects operational drag and calculates deduplicated waste.
 
-Across past work experiences, many operational problems were not caused by careless teams. They were caused by small leaks scattered across tools and workflows: delayed approvals, repeated updates, duplicated reports, blocked reviews, and meetings that created more work than they resolved.
+**WorkLeak EX** is the autonomous agentic platform built on top of WorkLeak intelligence. It transforms passive operational reporting into a closed-loop autonomous system:
 
-These problems rarely appear expensive on their own. But when they repeat every week across multiple teams, the cost becomes meaningful. WorkLeak was built to make that hidden operational drag visible, measurable, and actionable.
+$$\textbf{SENSE} \longrightarrow \textbf{UNDERSTAND} \longrightarrow \textbf{DECIDE} \longrightarrow \textbf{ACT} \longrightarrow \textbf{VERIFY} \longrightarrow \textbf{LEARN} \longrightarrow \textbf{SENSE}$$
 
-## What The App Does
+1. **SENSE**: Detects workplace friction across tickets, PRs, and calendars.
+2. **UNDERSTAND**: Investigates ticket history and handoffs to isolate true systemic bottlenecks.
+3. **DECIDE**: Formulates structured, governed remediation plans with transparent risk assessment.
+4. **ACT**: Executes safe, authorized actions via tool adapters (Freshworks, Jira, GitHub).
+5. **VERIFY**: Measures immediate execution results and projects capacity recovery.
+6. **LEARN**: Persists resolution recipes into **Organizational Memory** to permanently prevent recurrence.
 
-WorkLeak analyzes workflow data and detects patterns such as:
+---
 
-- Long wait times
-- Too many handoffs
-- Repeated manual work
-- Blocked tickets or pull requests
-- Duplicate meetings and reports
-- Pull requests waiting too long for review
-- Meetings with no clear outcomes
+## 2. Multi-Agent System Architecture
 
-For each detected leak, WorkLeak estimates business impact using:
+WorkLeak EX coordinates four specialized TypeScript agents via a central orchestrator:
 
-```txt
-Monthly Cost = Hours Lost Per Month x Average Hourly Cost
+```
+                            EMPLOYEE / TELEMETRY SIGNAL
+                                         │
+                                         ▼
+                            [Experience Orchestrator]
+                                         │
+         ┌───────────────────────────────┼───────────────────────────────┐
+         ▼                               ▼                               ▼
+ [Experience Agent]             [Root Cause Agent]             [Resolution Agent]
+ (Senses wait times,            (Investigates ticket history,  (Formulates fast-lane
+  handoffs, SLA drag)            handoffs, evidence graph)      remediation action)
+         │                               │                               │
+         └───────────────────────────────┼───────────────────────────────┘
+                                         ▼
+                                [Governance Agent]
+                        (Evaluates Risk: LOW / MED / HIGH)
+                                         │
+                 ┌───────────────────────┴───────────────────────┐
+                 ▼ (Autonomous Execution)                        ▼ (Human Sign-Off)
+        [Tool / MCP Layer]                               [Action Center Queue]
+   (Freshworks Sandbox / Live API)                               │
+                 │                                               ▼
+                 └────────────────────────────────────────→ [Execution]
+                                                                 │
+                                                                 ▼
+                                                        [Impact Modeling]
+                                                                 │
+                                                                 ▼
+                                                      [Organizational Memory]
 ```
 
-It then ranks the most valuable fixes using savings, confidence, implementation effort, and payback period.
+### Agent Roles & Responsibilities
+- **Experience Agent**: Evaluates friction signals, assigns severity (Critical, High, Medium, Low), and builds structured `ExperienceSignal` objects.
+- **Root Cause Agent**: Traverses chronological ticket activity logs, computes reassignment counts, and identifies the root cause with confidence scoring.
+- **Resolution Agent**: Synthesizes concrete remediation recipes, before/after metric deltas, and recoverable capacity estimates.
+- **Governance Agent**: Enforces policy rules (`POL-AUTO-LOW-01`, `POL-REQ-APPROVAL-HIGH`), categorizing actions by risk and gating high-risk changes behind human approval.
+- **Experience Orchestrator**: Coordinates turn-taking, passes context between agents, streams real-time thoughts to the UI, and logs audit events.
 
-## How WorkLeak Helps
+---
 
-WorkLeak helps teams move from vague frustration to clear decisions:
+## 3. Capability Status Inventory (Real vs. Simulated vs. Projected)
 
-- Shows where time is being wasted
-- Estimates how much each workflow leak costs
-- Highlights healthy workflows that were ignored
-- Ranks which problem to fix first
-- Converts findings into manager-ready action plans
-- Generates Jira-ready ticket text and automation recipes
-- Saves reports to a private Firestore workspace
-- Keeps raw CSV data local in the browser for the prototype
+WorkLeak EX maintains complete technical transparency regarding implemented vs. prototype features:
 
-The goal is simple: help teams know what to fix first.
+| Component | Status | Implementation Details |
+| :--- | :--- | :--- |
+| **WorkLeak Heuristics Engine** | **REAL / IMPLEMENTED** | Heuristic leak detection, adjusted waste formulas, CSV parsing, Firestore reports. |
+| **Multi-Agent Orchestration** | **REAL / IMPLEMENTED** | 4 genuine TypeScript agents + orchestrator with real-time thought callbacks. |
+| **Deterministic EX Score** | **REAL / IMPLEMENTED** | Mathematical model across 5 weighted dimensions (Velocity, Handoffs, Ownership, Rework, Meetings). |
+| **Governance & Approval Queue** | **REAL / IMPLEMENTED** | Policy engine, risk classification, and interactive human-in-the-loop modal. |
+| **Freshworks Integration** | **PROTOTYPE / SANDBOX** | Typed sandbox adapter for simulated ticket actions. Server-side live adapter is ROADMAP. |
+| **SLA & Capacity Improvement** | **PROJECTED IMPACT** | Immediate 72h $\to$ 12h resolution is a policy-based SLA projection; execution success is simulated in sandbox. |
+| **Standalone MCP Server** | **ROADMAP** | Standalone JSON-RPC daemon transport over stdio/SSE planned for production. |
 
-## Tech Stack
+---
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- shadcn-style UI components
-- Firebase Authentication
-- Cloud Firestore
-- Gemini API through a Vercel serverless route
-- Recharts
-- localStorage for prototype state persistence
-- Vercel deployment
+## 4. Freshworks Agent Studio & MCP Integration
 
-## Accounts And Credentials
+### A. Freshworks Agent Studio Action Provider
+WorkLeak EX defines four standard action contracts for Freshworks Agent Studio:
+1. `workleak_detect_friction`: Invoked to detect SLA drag and ticket ping-pong.
+2. `workleak_get_root_cause`: Isolates queue routing bottlenecks from audit trails.
+3. `workleak_execute_resolution`: Executes group reassignments, priority elevation, and notifications.
+4. `workleak_measure_impact`: Compares pre-action baseline with post-action SLA and records organizational patterns.
 
-No shared account credentials are required.
+### B. MCP-Ready Tool Layer
+- `freshworks_get_ticket`: Retrieves ticket metadata and status.
+- `freshworks_get_ticket_history`: Analyzes timeline events and handoffs.
+- `freshworks_update_ticket`: Simulates changes to ticket group, priority, or responder.
+- `freshworks_add_reply`: Appends private audit notes or employee portal notifications.
+- `workleak_record_outcome`: Commits resolution patterns into Organizational Memory.
 
-Users can create an account directly in the app using email/password authentication. Once signed in, users can save WorkLeak reports to their own private Firestore workspace.
+---
 
-## How The Demo Works
+## 5. Primary Demo Golden Path
 
-1. Open WorkLeak.
-2. Create an account or sign in from the top-right navbar.
-3. Go to **Import**.
-4. Click **Load Sample Data** or upload CSV files for tickets, meetings, and pull requests.
-5. Go to **Dashboard**.
-6. Review the executive snapshot:
-   - Adjusted monthly waste
-   - Recoverable savings
-   - FTE recovered
-   - Workflow health score
-   - Source health
-7. Review **Fix This First** to see the highest-ROI workflow improvements.
-8. Explore **Leak Fingerprints** such as Approval Black Hole, Ticket Ping-Pong, PR Waiting Room, and Manual Report Tax.
-9. Open **Action Plan**.
-10. Review the top recommended fixes, owners, payback, next steps, and automation recipes.
-11. Optionally generate a Gemini-powered action plan for a finding.
-12. Copy Jira ticket text, copy summaries, or export Markdown, JSON, or CSV.
-13. Go to **Settings**.
-14. Adjust average hourly cost and recovery assumptions.
-15. Click **Save report to Firestore** to save the analysis snapshot.
+1. **Employee Inquiry**: User inquires in Assistant: *"My VPN request has been pending for three days."*
+2. **Friction Sensing**: Experience Agent identifies a 72-hour stall, 4 queue handoffs, and 31 similar cases.
+3. **Forensic Investigation**: Root Cause Agent retrieves Freshworks ticket #4921 history and isolates a manual approval routing bottleneck (91% confidence).
+4. **Action Formulation**: Resolution Agent proposes fast-lane reassignment to the IT Access Team under Standard Developer Policy.
+5. **Governance Verification**: Governance Agent evaluates policy `POL-AUTO-LOW-01` (Low Risk, fully reversible $\to$ Autonomous Execution Approved).
+6. **Tool Execution**: Freshworks Adapter executes ticket update, logs an internal audit note, and notifies the requester.
+7. **Impact Projection**: Projected resolution latency drops from 72h $\to$ 12h, saving 94 hours/month ($8,930/mo capacity).
+8. **Organizational Memory**: Pattern is saved to permanently streamline future VPN requests.
 
-## Challenges Faced
+---
 
-The hardest part was turning vague workplace frustration into something measurable.
+## 6. Deterministic EX Health Score Model
 
-It is easy to say a process feels slow. It is harder to show that a workflow costs a team hours per month, delays customer onboarding, or creates avoidable review bottlenecks. WorkLeak had to convert messy operational signals into estimates that feel credible to a business audience.
+The Employee Experience Score is calculated mathematically (0–100 scale) with zero LLM hallucination:
 
-Another challenge was avoiding inflated impact numbers. A single workflow item can trigger multiple leak signals, so WorkLeak uses adjusted waste to reduce overlap and keep the business story more honest.
+$$\text{EX Score} = 0.30 \cdot S_{\text{velocity}} + 0.25 \cdot S_{\text{resolution}} + 0.15 \cdot S_{\text{handoffs}} + 0.15 \cdot S_{\text{rework}} + 0.10 \cdot S_{\text{ownership}} + 0.05 \cdot S_{\text{meetings}}$$
 
-It was also important to make the recommendations useful. WorkLeak is not meant to simply point at problems. It suggests practical fixes such as clearer ownership, templates, automation rules, approval thresholds, and async workflow changes.
+Every score is 100% explainable and inspectable in the **EX Command Center**.
 
-Finally, adding authentication and Firestore persistence required balancing product realism with privacy. The prototype saves reports and findings, but raw CSV files stay local in the browser.
+---
 
-## Future Improvements
+## 7. Running Locally
 
-Planned improvements include:
+### Prerequisites
+- Node.js 18+
+- npm
 
-- Multi-company and team workspaces
-- Role-based access for executives, managers, and team leads
-- Real Jira, GitHub, Slack, and Google Calendar integrations
-- Scheduled weekly leak reports
-- Trend tracking over time
-- Backend-owned audit logs
-- Server-side analysis jobs
-- More advanced Firestore validation or server-side writes
-- Saved historical reports and comparison views
-- One-click Jira issue creation
-- Slack alerts when new workflow leaks appear
-- Department-level benchmarking
-- SSO and enterprise security controls
-- Data retention controls for sensitive company data
+### Installation & Run
+```bash
+# Clone the repository
+git clone https://github.com/irfan219-cloud/workleak.git
+cd workleak
 
-Long term, WorkLeak could become a continuous improvement system for internal operations: always watching for operational drag, always ranking the highest-impact fixes, and helping teams recover time before it disappears.
+# Install dependencies
+npm install
+
+# Run local development server
+npm run dev
+
+# Build for production verification
+npm run build
+```
+
+### Freshworks Integration — PROTOTYPE / SANDBOX
+
+The current browser demonstration uses a typed Freshworks sandbox adapter for safe simulated tool execution.
+
+Live Freshworks API execution is reserved for a server-side production adapter and is currently ROADMAP.
+
+No live Freshworks credentials are exposed to the browser.
+
+---
+
+## 8. Tech Stack
+
+- **Frontend**: React 18, TypeScript, Tailwind CSS, Lucide icons, Recharts
+- **Persistence**: Firebase Auth, Cloud Firestore (workspace isolation)
+- **AI/LLM**: Google Gemini API via Vercel serverless functions
+- **Architecture**: Multi-Agent Orchestration, MCP-Ready Tool Registry, Freshworks Agent Studio Action Provider

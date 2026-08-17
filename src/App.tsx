@@ -8,10 +8,13 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Activity,
+  AlertTriangle,
   BarChart3,
   Bot,
   CalendarClock,
   CheckCircle2,
+  ChevronRight,
   Cloud,
   Copy,
   Database,
@@ -20,16 +23,23 @@ import {
   FileSpreadsheet,
   FileText,
   GitPullRequest,
+  Globe,
+  LayoutDashboard,
   ListChecks,
   Loader2,
+  Menu,
+  Monitor,
   Moon,
   Settings,
+  ShieldCheck,
   Sparkles,
   Sun,
   Target,
+  TrendingUp,
   Upload,
   UserCircle,
   Workflow,
+  Wrench,
 } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
@@ -75,6 +85,17 @@ import {
 } from "./lib/export";
 import { firebaseAuth, firebaseEnabled } from "./lib/firebase";
 import { cn, formatCurrency } from "./lib/utils";
+import { calculateEXScore } from "./lib/exScore";
+import { EXOverviewView } from "./components/views/EXOverviewView";
+import { AssistantView } from "./components/views/AssistantView";
+import { FrictionView } from "./components/views/FrictionView";
+import { RootCauseView } from "./components/views/RootCauseView";
+import { AgentActivityView } from "./components/views/AgentActivityView";
+import { ActionCenterView } from "./components/views/ActionCenterView";
+import { ImpactView } from "./components/views/ImpactView";
+import { PlaygroundView } from "./components/views/PlaygroundView";
+import { IntegrationsView } from "./components/views/IntegrationsView";
+import { FigmaPrototypeView } from "./components/views/FigmaPrototypeView";
 import type {
   DataType,
   LeakCategory,
@@ -84,9 +105,28 @@ import type {
   PullRequestRecord,
   TicketRecord,
   WorkflowData,
+  ExperienceSignal,
+  AutomationAction,
+  RootCauseAnalysis,
 } from "./types";
 
-type View = "dashboard" | "actions" | "import" | "data" | "settings";
+type View =
+  | "overview"
+  | "assistant"
+  | "friction"
+  | "root_cause"
+  | "action_center"
+  | "impact"
+  | "activity"
+  | "playground"
+  | "integrations"
+  | "figma"
+  | "dashboard"
+  | "actions"
+  | "import"
+  | "data"
+  | "settings";
+
 type Theme = "light" | "dark";
 type DataOrigin = "empty" | "sample" | "upload";
 
@@ -118,12 +158,23 @@ const emptyData: WorkflowData = {
 };
 
 const tabs: { id: View; label: string; icon: typeof BarChart3 }[] = [
-  { id: "dashboard", label: "Dashboard", icon: BarChart3 },
-  { id: "actions", label: "Action Plan", icon: Bot },
+  { id: "overview", label: "EX Overview", icon: LayoutDashboard },
+  { id: "assistant", label: "Assistant", icon: Bot },
+  { id: "friction", label: "Friction", icon: AlertTriangle },
+  { id: "root_cause", label: "Root Cause", icon: Sparkles },
+  { id: "action_center", label: "Action Center", icon: ShieldCheck },
+  { id: "impact", label: "Impact", icon: TrendingUp },
+  { id: "activity", label: "Activity", icon: Activity },
+  { id: "playground", label: "Playground", icon: Wrench },
+  { id: "integrations", label: "Integrations", icon: Globe },
+  { id: "figma", label: "Figma Prototype", icon: Monitor },
+  { id: "dashboard", label: "Analytics V1", icon: BarChart3 },
+  { id: "actions", label: "Plan V1", icon: ListChecks },
   { id: "import", label: "Import", icon: Upload },
   { id: "data", label: "Raw Data", icon: Database },
   { id: "settings", label: "Settings", icon: Settings },
 ];
+
 
 const dataTypeMeta: Record<
   DataType,
@@ -188,14 +239,18 @@ const exportDefaults = {
 };
 
 function App() {
-  const [view, setView] = useState<View>("dashboard");
+  const [view, setView] = useState<View>("overview");
   const [theme, setTheme] = useState<Theme>("light");
+  const [sidebarPinned, setSidebarPinned] = useState(false);
   const [averageHourlyCost, setAverageHourlyCost] = useState(95);
   const [recoveryRate, setRecoveryRate] = useState(0.62);
   const [reportTitle, setReportTitle] = useState(exportDefaults.reportTitle);
   const [companyName, setCompanyName] = useState(exportDefaults.companyName);
   const [data, setData] = useState<WorkflowData>(emptyData);
   const [dataOrigin, setDataOrigin] = useState<DataOrigin>("empty");
+  const [selectedSignalForRC, setSelectedSignalForRC] = useState<ExperienceSignal | undefined>(undefined);
+  const [activeRootCause, setActiveRootCause] = useState<RootCauseAnalysis | undefined>(undefined);
+  const [governedActions, setGovernedActions] = useState<AutomationAction[]>([]);
   const [activeDataType, setActiveDataType] = useState<DataType>("tickets");
   const [importErrors, setImportErrors] = useState<string[]>([]);
   const [isLoadingSamples, setIsLoadingSamples] = useState(false);
@@ -346,6 +401,103 @@ function App() {
         };
       }),
     [data, findings, totals.adjustedMonthlyCost],
+  );
+
+  const experienceSignals: ExperienceSignal[] = useMemo(() => {
+    if (findings.length === 0) {
+      return [
+        {
+          signalId: "sig_REQ-4921",
+          workspaceId: "ws_default",
+          source: "freshworks",
+          sourceEntityId: "REQ-4921",
+          type: "access_request_delay",
+          category: "Long wait time",
+          fingerprint: "Approval Black Hole",
+          title: "Delayed VPN Access Provisioning (#4921)",
+          team: "IT Operations",
+          affectedEmployees: 31,
+          waitingHours: 72,
+          handoffsCount: 4,
+          similarCasesCount: 31,
+          severity: "High",
+          timestamp: new Date().toISOString(),
+          evidence: "72 hours elapsed since request creation with 4 sequential reassignments across general queue.",
+          confidence: 91,
+          status: "active",
+          productivityLossMonthly: 8930,
+        },
+        {
+          signalId: "sig_PR-142",
+          workspaceId: "ws_default",
+          source: "github",
+          sourceEntityId: "PR-142",
+          type: "code_review_delay",
+          category: "Blocked work",
+          fingerprint: "PR Waiting Room",
+          title: "PR #142 Stalled on Reviewer Sign-Off",
+          team: "Engineering Core",
+          affectedEmployees: 18,
+          waitingHours: 48,
+          handoffsCount: 3,
+          similarCasesCount: 18,
+          severity: "Critical",
+          timestamp: new Date(Date.now() - 3600000 * 24).toISOString(),
+          evidence: "PR #142 has been idle for 48 hours waiting for secondary security review.",
+          confidence: 88,
+          status: "active",
+          productivityLossMonthly: 11400,
+        },
+        {
+          signalId: "sig_MEET-88",
+          workspaceId: "ws_default",
+          source: "meetings",
+          sourceEntityId: "MEET-88",
+          type: "meeting_overhead",
+          category: "Duplicate meetings/reports",
+          fingerprint: "Meeting Gravity Well",
+          title: "Recurring 45m Status Sync with Zero Action Items",
+          team: "Product & Design",
+          affectedEmployees: 12,
+          waitingHours: 8,
+          handoffsCount: 2,
+          similarCasesCount: 12,
+          severity: "Medium",
+          timestamp: new Date(Date.now() - 3600000 * 48).toISOString(),
+          evidence: "Recurring weekly sync has had 0 recorded action items over the past 4 weeks.",
+          confidence: 94,
+          status: "active",
+          productivityLossMonthly: 4560,
+        },
+      ];
+    }
+
+    return findings.map((f) => ({
+      signalId: `sig_${f.id}`,
+      workspaceId: "ws_default",
+      source: f.sourceType === "pullRequests" ? "github" : f.sourceType === "tickets" ? "freshworks" : "meetings",
+      sourceEntityId: f.affectedRecords[0] || f.id,
+      type: f.pattern,
+      category: f.category,
+      fingerprint: f.fingerprint,
+      title: f.title,
+      team: f.team,
+      affectedEmployees: Math.max(1, Math.round(f.adjustedHoursLostPerMonth / 3)),
+      waitingHours: Math.round(f.hoursLostPerMonth),
+      handoffsCount: f.category === "Too many handoffs" ? 4 : f.category === "Long wait time" ? 3 : 2,
+      similarCasesCount: f.affectedRecords.length || 1,
+      severity: f.severity,
+      timestamp: new Date().toISOString(),
+      evidence: f.evidence,
+      confidence: f.confidence,
+      status: "active" as const,
+      productivityLossMonthly: f.adjustedMonthlyCost,
+    }));
+  }, [findings]);
+
+  const exScore = useMemo(
+    () => calculateEXScore(experienceSignals, totals.importedRows || 100),
+    [experienceSignals, totals.importedRows]
   );
 
   async function loadSampleData() {
@@ -560,6 +712,8 @@ function App() {
         onThemeToggle={() =>
           setTheme((current) => (current === "dark" ? "light" : "dark"))
         }
+        sidebarPinned={sidebarPinned}
+        onToggleSidebar={() => setSidebarPinned((p) => !p)}
         firebaseEnabled={firebaseEnabled}
         authReady={authReady}
         user={firebaseUser}
@@ -577,90 +731,174 @@ function App() {
         onAuthSubmit={handleAuthSubmit}
         onSignOut={handleCloudSignOut}
       />
+      <YouTubeSidebar
+        view={view}
+        onViewChange={setView}
+        isPinned={sidebarPinned}
+      />
 
-      <div className="container py-6">
+      <div className="pl-[68px] min-h-[calc(100vh-57px)] transition-all duration-300">
+        <div className="container py-6">
+          <div key={view} className="page-transition">
+            {view === "overview" && (
+              <EXOverviewView
+                exScore={exScore}
+                signals={experienceSignals}
+                onOpenAssistant={() => setView("assistant")}
+                onOpenFriction={() => setView("friction")}
+                onOpenActions={() => setView("action_center")}
+              />
+            )}
 
-        <div key={view} className="page-transition">
-          {view === "dashboard" && (
-            <DashboardView
-              hasData={hasData}
-              data={data}
-              dataOrigin={dataOrigin}
-              totals={totals}
-              findings={findings}
-              categoryChart={categoryChart}
-              sourceBreakdown={sourceBreakdown}
-              fingerprintSummaries={fingerprintSummaries}
-              teamSummaries={teamSummaries}
-              dataQuality={dataQuality}
-              recoveryRate={recoveryRate}
-              onRecoveryRateChange={setRecoveryRate}
-              isLoadingSamples={isLoadingSamples}
-              onLoadSamples={loadSampleData}
-              onOpenImport={() => setView("import")}
-              onOpenActions={() => setView("actions")}
-            />
-          )}
+            {view === "assistant" && (
+              <AssistantView
+                onResolutionComplete={(res) => {
+                  setActiveRootCause(res.rootCause);
+                  setGovernedActions((prev) => [res.action, ...prev.filter((a) => a.actionId !== res.action.actionId)]);
+                }}
+              />
+            )}
 
-          {view === "actions" && (
-            <ActionPlanView
-              findings={findings}
-              hasData={hasData}
-              dataQuality={dataQuality}
-              isLoadingSamples={isLoadingSamples}
-              onLoadSamples={loadSampleData}
-              onExportMarkdown={handleExportMarkdown}
-              onExportJson={handleExportJson}
-              onExportCsv={handleExportCsv}
-            />
-          )}
+            {view === "friction" && (
+              <FrictionView
+                signals={experienceSignals}
+                onInvestigateSignal={(sig) => {
+                  setSelectedSignalForRC(sig);
+                  setView("root_cause");
+                }}
+              />
+            )}
 
-          {view === "import" && (
-            <ImportView
-              data={data}
-              importErrors={importErrors}
-              isLoadingSamples={isLoadingSamples}
-              onFileUpload={handleFileUpload}
-              onLoadSamples={loadSampleData}
-              onTemplateDownload={handleTemplateDownload}
-            />
-          )}
+            {view === "root_cause" && (
+              <RootCauseView
+                activeSignal={selectedSignalForRC}
+                rootCause={activeRootCause}
+                onGenerateResolution={() => setView("action_center")}
+              />
+            )}
 
-          {view === "data" && (
-            <RawDataView
-              data={data}
-              activeDataType={activeDataType}
-              onActiveDataTypeChange={setActiveDataType}
-            />
-          )}
+            {view === "action_center" && (
+              <ActionCenterView
+                actions={governedActions}
+                onApproveAction={(id) => {
+                  setGovernedActions((prev) =>
+                    prev.map((a) => (a.actionId === id ? { ...a, approvalStatus: "APPROVED", executionStatus: "COMPLETED" } : a))
+                  );
+                }}
+                onRejectAction={(id) => {
+                  setGovernedActions((prev) =>
+                    prev.map((a) => (a.actionId === id ? { ...a, approvalStatus: "REJECTED", executionStatus: "FAILED" } : a))
+                  );
+                }}
+              />
+            )}
 
-          {view === "settings" && (
-            <SettingsView
-              averageHourlyCost={averageHourlyCost}
-              recoveryRate={recoveryRate}
-              reportTitle={reportTitle}
-              companyName={companyName}
-              firebaseEnabled={firebaseEnabled}
-              authReady={authReady}
-              user={firebaseUser}
-              cloudStatus={cloudStatus}
-              cloudMessage={cloudMessage}
-              savedReports={savedReports}
-              hasData={hasData}
-              findingsCount={findings.length}
-              onAverageHourlyCostChange={setAverageHourlyCost}
-              onRecoveryRateChange={setRecoveryRate}
-              onReportTitleChange={setReportTitle}
-              onCompanyNameChange={setCompanyName}
-              onSave={handleSaveToCloud}
-              onOpenImport={() => setView("import")}
-              onExportMarkdown={handleExportMarkdown}
-              onExportJson={handleExportJson}
-              onExportCsv={handleExportCsv}
-            />
-          )}
+            {view === "impact" && <ImpactView />}
+
+            {view === "activity" && (
+              <AgentActivityView />
+            )}
+
+            {view === "playground" && (
+              <PlaygroundView />
+            )}
+
+            {view === "integrations" && (
+              <IntegrationsView />
+            )}
+
+            {view === "figma" && (
+              <Suspense
+                fallback={
+                  <div className="flex h-96 items-center justify-center">
+                    <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                  </div>
+                }
+              >
+                <FigmaPrototypeView />
+              </Suspense>
+            )}
+
+            {view === "dashboard" && (
+              <DashboardView
+                hasData={hasData}
+                data={data}
+                dataOrigin={dataOrigin}
+                totals={totals}
+                findings={findings}
+                categoryChart={categoryChart}
+                sourceBreakdown={sourceBreakdown}
+                fingerprintSummaries={fingerprintSummaries}
+                teamSummaries={teamSummaries}
+                dataQuality={dataQuality}
+                recoveryRate={recoveryRate}
+                onRecoveryRateChange={setRecoveryRate}
+                isLoadingSamples={isLoadingSamples}
+                onLoadSamples={loadSampleData}
+                onOpenImport={() => setView("import")}
+                onOpenActions={() => setView("actions")}
+              />
+            )}
+
+            {view === "data" && (
+              <RawDataView
+                data={data}
+                activeDataType={activeDataType}
+                onActiveDataTypeChange={setActiveDataType}
+              />
+            )}
+
+            {view === "import" && (
+              <ImportView
+                data={data}
+                importErrors={importErrors}
+                isLoadingSamples={isLoadingSamples}
+                onFileUpload={handleFileUpload}
+                onLoadSamples={loadSampleData}
+                onTemplateDownload={handleTemplateDownload}
+              />
+            )}
+
+            {view === "actions" && (
+              <ActionPlanView
+                findings={findings}
+                hasData={hasData}
+                dataQuality={dataQuality}
+                isLoadingSamples={isLoadingSamples}
+                onLoadSamples={loadSampleData}
+                onExportMarkdown={handleExportMarkdown}
+                onExportJson={handleExportJson}
+                onExportCsv={handleExportCsv}
+              />
+            )}
+
+            {view === "settings" && (
+              <SettingsView
+                averageHourlyCost={averageHourlyCost}
+                recoveryRate={recoveryRate}
+                reportTitle={reportTitle}
+                companyName={companyName}
+                firebaseEnabled={firebaseEnabled}
+                authReady={authReady}
+                user={firebaseUser}
+                cloudStatus={cloudStatus}
+                cloudMessage={cloudMessage}
+                savedReports={savedReports}
+                hasData={hasData}
+                findingsCount={findings.length}
+                onAverageHourlyCostChange={setAverageHourlyCost}
+                onRecoveryRateChange={setRecoveryRate}
+                onReportTitleChange={setReportTitle}
+                onCompanyNameChange={setCompanyName}
+                onSave={handleSaveToCloud}
+                onOpenImport={() => setView("import")}
+                onExportMarkdown={handleExportMarkdown}
+                onExportJson={handleExportJson}
+                onExportCsv={handleExportCsv}
+              />
+            )}
+          </div>
         </div>
-
       </div>
     </main>
   );
@@ -740,12 +978,259 @@ function ThemeToggle({
   );
 }
 
+interface SidebarItem {
+  id: View;
+  label: string;
+  subtitle: string;
+  icon: typeof BarChart3;
+  badge?: string;
+}
+
+interface SidebarSection {
+  title: string;
+  items: SidebarItem[];
+}
+
+const sidebarSections: SidebarSection[] = [
+  {
+    title: "Home",
+    items: [
+      {
+        id: "overview",
+        label: "EX Overview",
+        subtitle: "Health Score & Radar",
+        icon: LayoutDashboard,
+      },
+      {
+        id: "assistant",
+        label: "Assistant",
+        subtitle: "Conversational intake",
+        icon: Bot,
+        badge: "AI Agent",
+      },
+    ],
+  },
+  {
+    title: "EX Intelligence",
+    items: [
+      {
+        id: "friction",
+        label: "Friction Sensing",
+        subtitle: "Bottleneck signals",
+        icon: AlertTriangle,
+        badge: "Heuristics",
+      },
+      {
+        id: "root_cause",
+        label: "Root Cause Forensics",
+        subtitle: "Timeline & graph",
+        icon: Sparkles,
+        badge: "Forensics",
+      },
+      {
+        id: "action_center",
+        label: "Action Center",
+        subtitle: "Governed execution",
+        icon: ShieldCheck,
+        badge: "Gov",
+      },
+      {
+        id: "impact",
+        label: "Projected Impact",
+        subtitle: "SLA shifts & capacity",
+        icon: TrendingUp,
+        badge: "Projection",
+      },
+    ],
+  },
+  {
+    title: "Studio & MCP",
+    items: [
+      {
+        id: "activity",
+        label: "Agent Activity",
+        subtitle: "Audit trail events",
+        icon: Activity,
+        badge: "Audit",
+      },
+      {
+        id: "playground",
+        label: "Tool Playground",
+        subtitle: "Interactive sandbox",
+        icon: Wrench,
+        badge: "MCP-Ready",
+      },
+      {
+        id: "integrations",
+        label: "Integrations",
+        subtitle: "Action contracts",
+        icon: Globe,
+        badge: "Studio",
+      },
+      {
+        id: "figma",
+        label: "Figma Prototype",
+        subtitle: "Clickable prototype",
+        icon: Monitor,
+        badge: "Interactive",
+      },
+    ],
+  },
+  {
+    title: "V1 Analytics",
+    items: [
+      {
+        id: "dashboard",
+        label: "Leak Dashboard",
+        subtitle: "Heuristic formulas",
+        icon: BarChart3,
+        badge: "V1",
+      },
+      {
+        id: "actions",
+        label: "Remediation Plans",
+        subtitle: "Generated plans",
+        icon: ListChecks,
+        badge: "V1",
+      },
+      {
+        id: "import",
+        label: "Data Import",
+        subtitle: "CSV dataset upload",
+        icon: Upload,
+        badge: "CSV",
+      },
+      {
+        id: "data",
+        label: "Raw Data Viewer",
+        subtitle: "Tabular records",
+        icon: Database,
+        badge: "Data",
+      },
+      {
+        id: "settings",
+        label: "Settings",
+        subtitle: "Cost calibration",
+        icon: Settings,
+        badge: "Config",
+      },
+    ],
+  },
+];
+
+function YouTubeSidebar({
+  view,
+  onViewChange,
+  isPinned,
+}: {
+  view: View;
+  onViewChange: (view: View) => void;
+  isPinned: boolean;
+}) {
+  const [isHovered, setIsHovered] = useState(false);
+  const isExpanded = isPinned || isHovered;
+
+  return (
+    <aside
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={cn(
+        "fixed left-0 top-[57px] bottom-0 z-40 border-r border-border/80 bg-background/95 backdrop-blur-2xl transition-[width,box-shadow] duration-300 ease-in-out flex flex-col justify-between overflow-y-auto no-scrollbar",
+        isExpanded
+          ? "w-64 shadow-2xl ring-1 ring-border/50"
+          : "w-[68px] shadow-sm"
+      )}
+    >
+      <div className="py-3 px-2 space-y-3">
+        {sidebarSections.map((section, sectionIdx) => (
+          <div key={section.title} className="space-y-1">
+            {/* Section Header (like YouTube 'Subscriptions >' in Image 2!) */}
+            {isExpanded && (
+              <div className="px-3 py-1 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground animate-in fade-in duration-200">
+                <span className="truncate">{section.title}</span>
+                <ChevronRight className="h-3 w-3 opacity-50 shrink-0" />
+              </div>
+            )}
+
+            {/* Section Items */}
+            <div className="space-y-0.5">
+              {section.items.map((item) => {
+                const Icon = item.icon;
+                const isSelected = view === item.id;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onViewChange(item.id)}
+                    title={!isExpanded ? item.label : undefined}
+                    className={cn(
+                      "w-full flex items-center rounded-xl transition-all group relative text-left select-none",
+                      isExpanded ? "gap-3 px-3 py-2" : "justify-center h-11 px-0",
+                      isSelected
+                        ? "bg-primary/12 text-primary font-bold shadow-xs border border-primary/20 dark:bg-primary/20"
+                        : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                    )}
+                  >
+                    {/* Icon container */}
+                    <div
+                      className={cn(
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-transform group-hover:scale-105",
+                        isSelected
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-foreground group-hover:text-primary"
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </div>
+
+                    {/* Label & Details (Shown when expanded) */}
+                    {isExpanded && (
+                      <div className="flex-1 min-w-0 flex items-center justify-between gap-1.5 animate-in fade-in duration-200">
+                        <span className="text-xs font-semibold truncate text-foreground">
+                          {item.label}
+                        </span>
+
+                        {/* YouTube active dot indicator (like YouTube in Image 2!) */}
+                        {isSelected ? (
+                          <span className="h-2 w-2 rounded-full bg-primary shrink-0 shadow-xs ring-2 ring-primary/30" />
+                        ) : item.badge ? (
+                          <span className="text-[9px] font-semibold text-muted-foreground bg-muted/80 px-1.5 py-0.5 rounded border border-border/50 shrink-0">
+                            {item.badge}
+                          </span>
+                        ) : null}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {sectionIdx < sidebarSections.length - 1 && (
+              <div className="my-2 border-b border-border/50" />
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Footer when expanded */}
+      {isExpanded && (
+        <div className="p-3 border-t border-border/50 text-[10px] text-muted-foreground text-center animate-in fade-in">
+          <span>WorkLeak EX · Autonomous Intelligence</span>
+        </div>
+      )}
+    </aside>
+  );
+}
+
 function ProductHeader({
   tabs,
   view,
   onViewChange,
   theme,
   onThemeToggle,
+  sidebarPinned,
+  onToggleSidebar,
   firebaseEnabled: isFirebaseEnabled,
   authReady,
   user,
@@ -768,6 +1253,8 @@ function ProductHeader({
   onViewChange: (view: View) => void;
   theme: Theme;
   onThemeToggle: () => void;
+  sidebarPinned: boolean;
+  onToggleSidebar: () => void;
   firebaseEnabled: boolean;
   authReady: boolean;
   user: FirebaseUser | null;
@@ -785,45 +1272,78 @@ function ProductHeader({
   onAuthSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onSignOut: () => void;
 }) {
+  const currentTab = tabs.find((t) => t.id === view);
+
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/88 shadow-sm backdrop-blur-xl">
-      <div className="container flex flex-col gap-4 py-3 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white p-1.5 shadow-sm ring-1 ring-black/5 dark:bg-slate-50">
-            <img
-              src="/logo-mark.png"
-              alt="WorkLeak"
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <div className="min-w-0">
-            <h1 className="text-xl font-semibold tracking-normal">WorkLeak</h1>
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 shadow-sm backdrop-blur-xl h-[57px] flex items-center">
+      <div className="w-full px-4 flex items-center justify-between gap-4">
+        {/* Left: Hamburger Toggle + Brand Logo & Title */}
+        <div className="flex items-center gap-3">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onToggleSidebar}
+            title={sidebarPinned ? "Collapse sidebar" : "Pin sidebar open"}
+            className={cn(
+              "h-9 w-9 rounded-xl transition-all",
+              sidebarPinned ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white p-1 shadow-xs dark:bg-slate-900">
+              <img
+                src="/logo-mark.png"
+                alt="WorkLeak EX"
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-base font-bold tracking-tight text-foreground">WorkLeak</span>
+                <span className="inline-flex items-center rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-bold text-primary-foreground shadow-xs">
+                  EX
+                </span>
+                <span className="hidden sm:inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  Track 1: Customer & Employee Experience
+                </span>
+                <span className="hidden lg:inline-flex items-center rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                  SANDBOX WORKSPACE (DEMO DATA)
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto rounded-lg border bg-card/76 p-1 shadow-sm xl:order-none">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onViewChange(tab.id)}
-                className={cn(
-                  "inline-flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium transition-all",
-                  view === tab.id
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
-              >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                {tab.label}
-              </button>
-            );
-          })}
-        </nav>
+        {/* Right Controls */}
+        <div className="relative flex items-center gap-2">
+          {/* Active Screen Chip */}
+          <div className="hidden md:flex items-center gap-1.5 rounded-lg bg-muted/60 border px-2.5 py-1 text-xs font-semibold text-foreground shadow-xs">
+            {currentTab && (
+              <>
+                <currentTab.icon className="h-3.5 w-3.5 text-primary" />
+                <span>{currentTab.label}</span>
+              </>
+            )}
+          </div>
 
-        <div className="relative flex items-center gap-2 xl:justify-end">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => onViewChange("figma")}
+            className={cn(
+              "h-8 text-xs font-semibold gap-1.5 border-primary/30",
+              view === "figma"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-primary hover:bg-primary/10"
+            )}
+          >
+            <Monitor className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Figma-Ready Prototype</span>
+            <span className="sm:hidden">Figma</span>
+          </Button>
           <ThemeToggle theme={theme} onToggle={onThemeToggle} />
           <AccountControl
             firebaseEnabled={isFirebaseEnabled}

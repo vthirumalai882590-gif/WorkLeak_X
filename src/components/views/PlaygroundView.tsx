@@ -32,7 +32,7 @@ export function PlaygroundView() {
       else if (key === "signalId") defaultArgs[key] = "sig-REQ-4921";
       else if (key === "priority") defaultArgs[key] = 3;
       else if (key === "groupName") defaultArgs[key] = "IT Access Team";
-      else if (key === "body") defaultArgs[key] = "WorkLeak EX verified routing.";
+      else if (key === "body") defaultArgs[key] = "WorkFlowLeak EX verified routing.";
       else if (param.default !== undefined) defaultArgs[key] = param.default;
       else defaultArgs[key] = param.type === "number" ? 1 : "sample-value";
     });

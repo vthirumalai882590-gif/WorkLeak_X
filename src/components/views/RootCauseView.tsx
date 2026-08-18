@@ -73,7 +73,7 @@ export function RootCauseView({
     affectedTeams: ["IT Operations", "Engineering", "Security"],
     recommendedFix: "Automate VPN request routing: bypass Tier-1 triage and assign directly to IT Access Team.",
     beforeWorkflowDescription: "Employee → Tier-1 Queue → Manager Inbox → General IT Helpdesk → Manual Reassignment (72 hours elapsed).",
-    afterWorkflowDescription: "Employee → WorkLeak Access Agent → Policy Auto-Validation → IT Access Team Fast-Lane (12 hours resolution).",
+    afterWorkflowDescription: "Employee → WorkFlowLeak Access Agent → Policy Auto-Validation → IT Access Team Fast-Lane (12 hours resolution).",
     createdAt: new Date().toISOString(),
   };
 
@@ -174,7 +174,7 @@ export function RootCauseView({
 
           <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-4 space-y-1.5">
             <div className="flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <span>AFTER: WorkLeak EX Autonomous Fast-Lane</span>
+              <span>AFTER: WorkFlowLeak EX Autonomous Fast-Lane</span>
               <span>12 Hours SLA · 1 Handoff</span>
             </div>
             <p className="text-xs text-muted-foreground font-mono leading-relaxed">

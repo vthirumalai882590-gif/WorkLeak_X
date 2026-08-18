@@ -105,7 +105,7 @@ export function ImpactView() {
                 Demo Case · VPN Access Provisioning (#4921)
               </h3>
               <p className="text-xs text-muted-foreground mt-1 max-w-2xl">
-                WorkLeak EX detected 72h stall, isolated manual routing root cause, executed a simulated Freshworks sandbox action, and applied the fast-lane routing rule.
+                WorkFlowLeak EX detected 72h stall, isolated manual routing root cause, executed a simulated Freshworks sandbox action, and applied the fast-lane routing rule.
               </p>
             </div>
             <div className="text-right">

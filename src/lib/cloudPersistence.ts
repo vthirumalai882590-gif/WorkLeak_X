@@ -86,7 +86,7 @@ export async function ensureUserWorkspace(user: User, companyName: string) {
     setDoc(
       doc(firestoreDb, "workspaces", workspaceId),
       {
-        name: companyName || "WorkLeak Workspace",
+        name: companyName || "WorkFlowLeak Workspace",
         ownerUid: user.uid,
         plan: "demo",
         settings: {
@@ -132,7 +132,7 @@ export async function saveAnalysisSnapshot(input: SaveAnalysisInput) {
     uploadedByUid: input.user.uid,
     fileName:
       input.dataOrigin === "sample"
-        ? "workleak-sample-dataset"
+        ? "workflowleak-sample-dataset"
         : "browser-imported-csv",
     storagePath: null,
     dataType: "mixed",
@@ -200,8 +200,8 @@ export async function saveAnalysisSnapshot(input: SaveAnalysisInput) {
     workspaceId: input.workspaceId,
     analysisRunId: analysisRunRef.id,
     createdByUid: input.user.uid,
-    title: input.reportTitle || "WorkLeak Action Plan",
-    companyName: input.companyName || "WorkLeak Workspace",
+    title: input.reportTitle || "WorkFlowLeak Action Plan",
+    companyName: input.companyName || "WorkFlowLeak Workspace",
     format: "saved-report",
     storagePath: null,
     contentPreview: `${input.totals.importedRows} records scanned. ${input.totals.leakSeverityLabel} leak severity. ${Math.round(input.totals.projectedSavings).toLocaleString("en-US")} projected savings.`,
@@ -246,7 +246,7 @@ export async function fetchSavedReports(workspaceId: string) {
 
       return {
         id: reportDoc.id,
-        title: data.title ?? "Saved WorkLeak Report",
+        title: data.title ?? "Saved WorkFlowLeak Report",
         companyName: data.companyName ?? "Workspace",
         analysisRunId: data.analysisRunId ?? "",
         adjustedMonthlyCost: data.adjustedMonthlyCost ?? 0,

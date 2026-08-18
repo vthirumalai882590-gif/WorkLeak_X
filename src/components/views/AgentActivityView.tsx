@@ -18,7 +18,7 @@ export function AgentActivityView() {
     { time: "13:02:16", agent: "Resolution Agent", event: "Generated auto-routing action to IT Access Team queue", type: "agent", status: "success" },
     { time: "13:02:17", agent: "Governance Agent", event: "Evaluated policy POL-AUTO-LOW-01: Low risk, autonomous execution permitted", type: "governance", status: "success" },
     { time: "13:02:18", agent: "Freshworks Sandbox", event: "Executed freshworks_update_ticket(#4921) -> Group: IT Access Team (Sandbox)", type: "mcp", tool: "freshworks_update_ticket", status: "success" },
-    { time: "13:02:19", agent: "WorkLeak Engine", event: "Recorded outcome in Organizational Memory: Projected EX Score 72 -> 86 (+14 pts)", type: "learn", status: "success" },
+    { time: "13:02:19", agent: "WorkFlowLeak Engine", event: "Recorded outcome in Organizational Memory: Projected EX Score 72 -> 86 (+14 pts)", type: "learn", status: "success" },
   ];
 
   return (
@@ -101,7 +101,7 @@ export function AgentActivityView() {
                 <Wrench className="h-4 w-4 text-primary" />
                 <span>Tool Dispatch History (MCP-Ready Architecture)</span>
               </CardTitle>
-              <CardDescription>Adapter invocations to Freshworks Sandbox, Jira, and WorkLeak tools</CardDescription>
+              <CardDescription>Adapter invocations to Freshworks Sandbox, Jira, and WorkFlowLeak tools</CardDescription>
             </div>
             <Badge variant="outline">{toolLogs.length} Executions</Badge>
           </div>

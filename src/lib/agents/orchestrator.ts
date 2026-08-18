@@ -106,7 +106,7 @@ export class ExperienceOrchestrator {
         "freshworks_add_reply",
         {
           ticketId: numericTicketId,
-          body: `[WorkLeak EX Autonomous Intervention] Ticket escalated from general queue to IT Access Team under standard developer policy. 72h friction resolved.`,
+          body: `[WorkFlowLeak EX Autonomous Intervention] Ticket escalated from general queue to IT Access Team under standard developer policy. 72h friction resolved.`,
           private: true,
         },
         { workspaceId: "ws_default", agentRunId: runId }
@@ -149,7 +149,7 @@ export class ExperienceOrchestrator {
         impactType: "PROJECTED",
         projectedAt: new Date().toISOString(),
         measuredAt: null,
-        measurementSource: "WorkLeak EX Fast-Lane SLA Model",
+        measurementSource: "WorkFlowLeak EX Fast-Lane SLA Model",
         beforeMetrics: {
           waitingHours: 72,
           handoffs: 4,

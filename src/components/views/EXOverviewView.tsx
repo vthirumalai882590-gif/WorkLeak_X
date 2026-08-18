@@ -57,7 +57,7 @@ export function EXOverviewView({
               Employee Experience Command Center
             </h2>
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-              WorkLeak EX continuously senses friction across workplace tools, investigates root causes with specialized AI agents, and coordinates governed resolutions through Freshworks and enterprise tool adapters.
+              WorkFlowLeak EX continuously senses friction across workplace tools, investigates root causes with specialized AI agents, and coordinates governed resolutions through Freshworks and enterprise tool adapters.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">

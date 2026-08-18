@@ -117,7 +117,7 @@ export function IntegrationsView() {
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Architectural connectors and action schemas bridging WorkLeak EX with Freshworks Agent Studio and enterprise tools
+            Architectural connectors and action schemas bridging WorkFlowLeak EX with Freshworks Agent Studio and enterprise tools
           </p>
         </div>
 
@@ -143,10 +143,10 @@ export function IntegrationsView() {
                 </Badge>
               </div>
               <h3 className="text-lg font-bold text-foreground mt-1">
-                WorkLeak EX Action Provider for Freshworks
+                WorkFlowLeak EX Action Provider for Freshworks
               </h3>
               <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
-                WorkLeak EX defines standard action contracts compatible with Freshworks Agent Studio. In this prototype environment, requests run through our typed sandbox adapter. Live Freshworks API credentials are kept securely in server-side secrets (<code className="font-mono text-[11px] bg-muted px-1 rounded">FRESHWORKS_API_KEY</code>) and are never exposed to the client-side bundle.
+                WorkFlowLeak EX defines standard action contracts compatible with Freshworks Agent Studio. In this prototype environment, requests run through our typed sandbox adapter. Live Freshworks API credentials are kept securely in server-side secrets (<code className="font-mono text-[11px] bg-muted px-1 rounded">FRESHWORKS_API_KEY</code>) and are never exposed to the client-side bundle.
               </p>
             </div>
             <Button variant="outline" size="sm" className="shrink-0" onClick={() => window.open("https://developers.freshworks.com/", "_blank")}>

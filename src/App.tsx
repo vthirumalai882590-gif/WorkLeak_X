@@ -149,7 +149,7 @@ interface GeneratedActionPlan {
 type GeminiStatus = "idle" | "loading" | "ready" | "error";
 type CloudStatus = "idle" | "loading" | "saving" | "saved" | "error";
 
-const storageKey = "workleak-demo-state-v4";
+const storageKey = "workflowleak-demo-state-v4";
 
 const emptyData: WorkflowData = {
   tickets: [],
@@ -191,7 +191,7 @@ const dataTypeMeta: Record<
     label: "Tickets",
     plural: "tickets",
     samplePath: "/samples/tickets.csv",
-    templateName: "workleak-ticket-template.csv",
+    templateName: "workflowleak-ticket-template.csv",
     icon: ListChecks,
     accent: "bg-sky-600",
   },
@@ -199,7 +199,7 @@ const dataTypeMeta: Record<
     label: "Meetings",
     plural: "meetings",
     samplePath: "/samples/meetings.csv",
-    templateName: "workleak-meeting-template.csv",
+    templateName: "workflowleak-meeting-template.csv",
     icon: CalendarClock,
     accent: "bg-teal-600",
   },
@@ -207,7 +207,7 @@ const dataTypeMeta: Record<
     label: "Pull Requests",
     plural: "pull requests",
     samplePath: "/samples/pull_requests.csv",
-    templateName: "workleak-pr-template.csv",
+    templateName: "workflowleak-pr-template.csv",
     icon: GitPullRequest,
     accent: "bg-rose-500",
   },
@@ -234,7 +234,7 @@ const fingerprintColor: Record<LeakFingerprint, string> = {
 };
 
 const exportDefaults = {
-  reportTitle: "WorkLeak Action Plan",
+  reportTitle: "WorkFlowLeak Action Plan",
   companyName: "Acme Operations",
 };
 
@@ -565,14 +565,14 @@ function App() {
 
   function handleExportMarkdown() {
     downloadMarkdown(
-      "workleak-action-plan.md",
+      "workflowleak-action-plan.md",
       buildMarkdownActionPlan(findings, data, exportOptions()),
     );
   }
 
   function handleExportJson() {
     downloadText(
-      "workleak-findings.json",
+      "workflowleak-findings.json",
       buildJsonExport(findings, data, exportOptions()),
       "application/json;charset=utf-8",
     );
@@ -580,7 +580,7 @@ function App() {
 
   function handleExportCsv() {
     downloadText(
-      "workleak-findings.csv",
+      "workflowleak-findings.csv",
       buildFindingsCsv(findings),
       "text/csv;charset=utf-8",
     );
@@ -646,7 +646,7 @@ function App() {
   async function handleSaveToCloud() {
     if (!firebaseUser) {
       setCloudStatus("error");
-      setCloudMessage("Sign in before saving a WorkLeak report.");
+      setCloudMessage("Sign in before saving a WorkFlowLeak report.");
       return;
     }
 
@@ -1216,7 +1216,7 @@ function YouTubeSidebar({
       {/* Footer when expanded */}
       {isExpanded && (
         <div className="p-3 border-t border-border/50 text-[10px] text-muted-foreground text-center animate-in fade-in">
-          <span>WorkLeak EX · Autonomous Intelligence</span>
+          <span>WorkFlowLeak EX · Autonomous Intelligence</span>
         </div>
       )}
     </aside>
@@ -1296,13 +1296,13 @@ function ProductHeader({
             <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white p-1 shadow-xs dark:bg-slate-900">
               <img
                 src="/logo-mark.png"
-                alt="WorkLeak EX"
+                alt="WorkFlowLeak EX"
                 className="h-full w-full object-contain"
               />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-base font-bold tracking-tight text-foreground">WorkLeak</span>
+                <span className="text-base font-bold tracking-tight text-foreground">WorkFlowLeak</span>
                 <span className="inline-flex items-center rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-bold text-primary-foreground shadow-xs">
                   EX
                 </span>
@@ -1758,7 +1758,7 @@ function ObservabilityStrip({ dataOrigin }: { dataOrigin: DataOrigin }) {
             <Badge variant="outline">Privacy-first prototype</Badge>
           </div>
           <h2 className="text-xl font-semibold tracking-normal">
-            WorkLeak is observability for company workflows.
+            WorkFlowLeak is observability for company workflows.
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
             It shows where work slows down, what it costs, and which operating
@@ -3867,10 +3867,10 @@ function formatBoardroomSummary(findings: LeakFinding[], dataQuality: DataQualit
   );
 
   if (!topFinding) {
-    return "WorkLeak has not detected high-value workflow leaks yet.";
+    return "WorkFlowLeak has not detected high-value workflow leaks yet.";
   }
 
-  return `WorkLeak identified ${
+  return `WorkFlowLeak identified ${
     findings.length
   } high-value workflow leaks with ${dataQuality.status.toLowerCase()} data quality. Adjusted monthly waste is ${formatCurrency(
     adjustedWaste,
@@ -3900,7 +3900,7 @@ function getErrorMessage(error: unknown) {
     maybeFirebaseError.code === "permission-denied" ||
     maybeFirebaseError.message?.includes("Missing or insufficient permissions")
   ) {
-    return "Firestore blocked this request. Publish the WorkLeak Firestore rules, then sign out and sign back in.";
+    return "Firestore blocked this request. Publish the WorkFlowLeak Firestore rules, then sign out and sign back in.";
   }
 
   if (error instanceof Error) return error.message;

@@ -14,7 +14,7 @@ export function buildMarkdownActionPlan(
   options: ExportOptions,
 ) {
   const totals = getExportTotals(findings);
-  const reportName = options.reportTitle || "WorkLeak Action Plan";
+  const reportName = options.reportTitle || "WorkFlowLeak Action Plan";
   const companyLine = options.companyName
     ? `Company/workspace: ${options.companyName}`
     : "Company/workspace: Demo workspace";
@@ -32,7 +32,7 @@ export function buildMarkdownActionPlan(
     `Estimated FTE recovered: ${totals.fteRecovered.toFixed(2)} FTE`,
     "",
     "> Adjusted waste deduplicates overlapping leak signals from the same workflow item.",
-    "> Prototype privacy note: imported CSVs are parsed in the browser and are not uploaded by WorkLeak.",
+    "> Prototype privacy note: imported CSVs are parsed in the browser and are not uploaded by WorkFlowLeak.",
     "",
     "## Monday Morning Plan",
     "",
@@ -92,7 +92,7 @@ export function buildMarkdownActionPlan(
     ]),
     "## Methodology",
     "",
-    "WorkLeak estimates waste using wait time above threshold, repeat frequency, handoff count, blocker hours, attendee-hours, review delay, rework, confidence, and average hourly cost.",
+    "WorkFlowLeak estimates waste using wait time above threshold, repeat frequency, handoff count, blocker hours, attendee-hours, review delay, rework, confidence, and average hourly cost.",
     "",
     "Monthly Waste = Leak Hours x Repeat Frequency x Average Hourly Cost",
     "",

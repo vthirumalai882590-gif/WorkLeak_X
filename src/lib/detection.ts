@@ -688,7 +688,7 @@ function buildExecutiveSummary(finding: LeakFinding) {
 
 function buildJiraTicket(finding: LeakFinding) {
   return [
-    `[WorkLeak] ${finding.fingerprint}: ${finding.title}`,
+    `[WorkFlowLeak] ${finding.fingerprint}: ${finding.title}`,
     "",
     `Problem: ${finding.evidence}`,
     `Adjusted monthly waste: $${Math.round(

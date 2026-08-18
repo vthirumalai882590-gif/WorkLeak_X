@@ -1,4 +1,4 @@
-# WorkLeak EX: Stage 1 Hackathon Submission Package
+# WorkFlowLeak EX: Stage 1 Hackathon Submission Package
 **The Great Agent Hackathon — Track 1: Customer & Employee Experience**
 
 ---
@@ -18,11 +18,11 @@ Traditional tools only report on past failure (Dashboards) or answer isolated qu
 
 ---
 
-## 2. Proposed Solution: WorkLeak EX
+## 2. Proposed Solution: WorkFlowLeak EX
 
-**WorkLeak EX** is an **Autonomous Employee Experience Intelligence and Action Platform**.
+**WorkFlowLeak EX** is an **Autonomous Employee Experience Intelligence and Action Platform**.
 
-Built on top of WorkLeak's proven friction detection algorithms, WorkLeak EX executes a continuous, autonomous operational loop:
+Built on top of WorkFlowLeak's proven friction detection algorithms, WorkFlowLeak EX executes a continuous, autonomous operational loop:
 
 $$\textbf{SENSE} \longrightarrow \textbf{UNDERSTAND} \longrightarrow \textbf{DECIDE} \longrightarrow \textbf{ACT} \longrightarrow \textbf{VERIFY} \longrightarrow \textbf{LEARN} \longrightarrow \textbf{SENSE}$$
 
@@ -80,10 +80,10 @@ $$\textbf{SENSE} \longrightarrow \textbf{UNDERSTAND} \longrightarrow \textbf{DEC
 
 ## 4. Freshworks Agent Studio & MCP Integration
 
-WorkLeak EX makes Freshworks a core architectural pillar:
+WorkFlowLeak EX makes Freshworks a core architectural pillar:
 
 ### A. Freshworks Agent Studio Action Provider
-WorkLeak EX defines four standard OpenAPI / JSON Schema Action contracts for Freshworks Agent Studio:
+WorkFlowLeak EX defines four standard OpenAPI / JSON Schema Action contracts for Freshworks Agent Studio:
 1. `workleak_detect_friction`: Invoked by Freshworks bots to detect SLA drag and ticket ping-pong.
 2. `workleak_get_root_cause`: Isolates routing bottlenecks from ticket activity logs.
 3. `workleak_execute_resolution`: Executes governed group reassignments and priority updates.
@@ -95,7 +95,7 @@ All enterprise tool execution is mediated through a typed tool adapter registry:
 - **Jira Adapter**: `jira_search_issue`, `jira_create_issue`.
 - **GitHub Adapter**: `github_get_pull_request`.
 - **Calendar Adapter**: `calendar_get_meeting_metrics`.
-- **WorkLeak Adapter**: `workleak_detect_friction`, `workleak_get_root_cause`, `workleak_calculate_impact`, `workleak_record_outcome`.
+- **WorkFlowLeak Adapter**: `workleak_detect_friction`, `workleak_get_root_cause`, `workleak_calculate_impact`, `workleak_record_outcome`.
 
 ---
 
@@ -133,7 +133,7 @@ Outcome & Memory: Projected latency drop from 72h → 12h. Recovers 94 hours/mo 
 
 | Feature | Status | Verification & Evidence |
 | :--- | :--- | :--- |
-| **Friction Detection Engine** | **REAL / IMPLEMENTED** | Core WorkLeak heuristic algorithms analyzing tickets, meetings, and PRs. |
+| **Friction Detection Engine** | **REAL / IMPLEMENTED** | Core WorkFlowLeak heuristic algorithms analyzing tickets, meetings, and PRs. |
 | **Multi-Agent Orchestration** | **REAL / IMPLEMENTED** | 4 genuine TypeScript agents executing structured reasoning with live thought callbacks. |
 | **Governance Engine** | **REAL / IMPLEMENTED** | Policy matrix with risk scoring and human-in-the-loop approval gating. |
 | **EX Health Scoring** | **REAL / DETERMINISTIC** | Weighted 5-dimension mathematical formula ($0.30 \cdot \text{Vel} + 0.25 \cdot \text{Res} + 0.15 \cdot \text{Handoff} + 0.15 \cdot \text{Rework} + 0.10 \cdot \text{Own} + 0.05 \cdot \text{Meet}$). |
@@ -145,7 +145,7 @@ Outcome & Memory: Projected latency drop from 72h → 12h. Recovers 94 hours/mo 
 
 ## 7. Product Differentiation
 
-| Feature | Traditional Dashboard | AI Chatbot | ITSM Ticketing System | **WorkLeak EX** |
+| Feature | Traditional Dashboard | AI Chatbot | ITSM Ticketing System | **WorkFlowLeak EX** |
 | :--- | :--- | :--- | :--- | :--- |
 | **Core Function** | Data → Report | Question → Answer | Request → Ticket | **Sense → Understand → Decide → Act → Verify → Learn** |
 | **Autonomy** | Passive | Conversational | Manual Workflow | **Autonomous & Governed** |
@@ -170,16 +170,16 @@ Outcome & Memory: Projected latency drop from 72h → 12h. Recovers 94 hours/mo 
 
 - **`0:00–0:15` — The Problem**:
   *"In modern companies, employees work across a maze of tools—Freshservice, Jira, GitHub, Slack. When requests stall, employees suffer in silence, losing days to manual handoffs and unmonitored queues."*
-- **`0:15–0:30` — WorkLeak EX Overview**:
-  *"Meet WorkLeak EX: the Autonomous Employee Experience Intelligence & Action Platform. Built on top of WorkLeak's friction intelligence engine, it senses hidden friction, investigates root causes with specialized AI agents, and coordinates governed resolutions."*
+- **`0:15–0:30` — WorkFlowLeak EX Overview**:
+  *"Meet WorkFlowLeak EX: the Autonomous Employee Experience Intelligence & Action Platform. Built on top of WorkFlowLeak's friction intelligence engine, it senses hidden friction, investigates root causes with specialized AI agents, and coordinates governed resolutions."*
 - **`0:30–1:00` — Employee Assistant & Agent Reasoning**:
   *"An employee asks: 'My VPN request has been pending for three days.' Watch our multi-agent pipeline spring to life. The Experience Agent detects a 72-hour delay. The Root Cause Agent traverses Freshworks ticket history, uncovering 4 handoffs and a manual routing bottleneck with 91% confidence."*
 - **`1:00–1:20` — Governed Action via Freshworks Tool Adapter**:
   *"The Resolution Agent creates a fast-lane fix. The Governance Agent verifies it meets policy rules and approves autonomous execution. In milliseconds, our Freshworks tool adapter reassigns ticket #4921 to the IT Access Team, elevates priority to High, and updates the employee."*
 - **`1:20–1:40` — Impact Modeling & Projection**:
-  *"WorkLeak EX projects the result: resolution SLA plummets from 72 hours to 12 hours, recovering 94 hours per month. Our deterministic EX Score jumps from 72 to 86. The pattern is stored in Organizational Memory so this friction never happens again."*
+  *"WorkFlowLeak EX projects the result: resolution SLA plummets from 72 hours to 12 hours, recovering 94 hours per month. Our deterministic EX Score jumps from 72 to 86. The pattern is stored in Organizational Memory so this friction never happens again."*
 - **`1:40–1:55` — Closing Vision**:
-  *"WorkLeak EX turns employee experience from a passive dashboard into an autonomous, self-healing operational engine. Sense, understand, act, verify, learn."*
+  *"WorkFlowLeak EX turns employee experience from a passive dashboard into an autonomous, self-healing operational engine. Sense, understand, act, verify, learn."*
 
 ---
 

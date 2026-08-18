@@ -8,7 +8,7 @@ export const workleakTools: Array<{
     definition: {
       name: "workleak_detect_friction",
       category: "workleak",
-      displayName: "WorkLeak Detect Friction",
+      displayName: "WorkFlowLeak Detect Friction",
       description: "Scans ticket or workflow telemetry and identifies friction signals, wait times, and handoffs.",
       parameters: {
         targetId: { type: "string", description: "Ticket ID, meeting ID, or PR ID to analyze", required: true },
@@ -43,7 +43,7 @@ export const workleakTools: Array<{
     definition: {
       name: "workleak_get_root_cause",
       category: "workleak",
-      displayName: "WorkLeak Get Root Cause",
+      displayName: "WorkFlowLeak Get Root Cause",
       description: "Performs systemic root cause analysis on a friction signal, identifying contributing bottlenecks.",
       parameters: {
         signalId: { type: "string", description: "Friction Signal ID to investigate", required: true },
@@ -78,7 +78,7 @@ export const workleakTools: Array<{
     definition: {
       name: "workleak_calculate_impact",
       category: "workleak",
-      displayName: "WorkLeak Calculate Impact",
+      displayName: "WorkFlowLeak Calculate Impact",
       description: "Calculates the employee hours recovered, financial savings, and EX score gain for a proposed resolution.",
       parameters: {
         resolutionType: { type: "string", description: "Proposed fix type", required: true },
@@ -110,7 +110,7 @@ export const workleakTools: Array<{
     definition: {
       name: "workleak_record_outcome",
       category: "workleak",
-      displayName: "WorkLeak Record Outcome",
+      displayName: "WorkFlowLeak Record Outcome",
       description: "Stores the verified resolution outcome in Organizational Memory to train future agent recommendations.",
       parameters: {
         actionId: { type: "string", description: "Executed action ID", required: true },

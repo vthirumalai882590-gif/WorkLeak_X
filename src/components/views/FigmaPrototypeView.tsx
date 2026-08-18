@@ -48,7 +48,7 @@ export function FigmaPrototypeView() {
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Complete 12-screen end-to-end product journey representing the full WorkLeak EX architecture
+            Complete 12-screen end-to-end product journey representing the full WorkFlowLeak EX architecture
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -93,7 +93,7 @@ export function FigmaPrototypeView() {
               <span className="h-3 w-3 rounded-full bg-emerald-500/80 inline-block" />
             </div>
             <span className="font-mono text-[11px] ml-2 text-foreground font-semibold">
-              WorkLeak EX · Prototype View · {screens[currentScreen - 1].name}
+              WorkFlowLeak EX · Prototype View · {screens[currentScreen - 1].name}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -116,7 +116,7 @@ export function FigmaPrototypeView() {
                 <span>The Great Agent Hackathon · Track 1</span>
               </div>
               <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-foreground">
-                WorkLeak EX
+                WorkFlowLeak EX
               </h1>
               <p className="text-lg font-medium text-primary">
                 Autonomous Employee Experience Intelligence & Action Platform
@@ -130,7 +130,7 @@ export function FigmaPrototypeView() {
               </div>
               <div className="pt-6">
                 <Button size="lg" className="bg-primary text-primary-foreground font-bold px-8 shadow-lg" onClick={() => setCurrentScreen(2)}>
-                  Explore WorkLeak EX <ArrowRight className="h-4 w-4 ml-2" />
+                  Explore WorkFlowLeak EX <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>
             </div>
@@ -451,7 +451,7 @@ export function FigmaPrototypeView() {
                 <div>13:02:14 · <span className="text-primary font-bold">Root Cause Agent</span>: Found manual approval bottleneck</div>
                 <div>13:02:16 · <span className="text-primary font-bold">Resolution Agent</span>: Generated fast-lane action</div>
                 <div>13:02:18 · <span className="text-primary font-bold">Freshworks Sandbox</span>: Simulated ticket update & fast-lane routing</div>
-                <div>13:02:19 · <span className="text-purple-500 font-bold">WorkLeak Memory</span>: Projected impact pattern recorded</div>
+                <div>13:02:19 · <span className="text-purple-500 font-bold">WorkFlowLeak Memory</span>: Projected impact pattern recorded</div>
               </div>
 
               <div className="flex justify-end pt-2">

@@ -1,6 +1,6 @@
 import type { RiskLevel } from "./agent";
 
-export type ToolCategory = "workleak" | "freshworks" | "jira" | "github" | "calendar" | "slack";
+export type ToolCategory = "workflowleak" | "workleak" | "freshworks" | "jira" | "github" | "calendar" | "slack";
 
 export interface MCPToolParameter {
   type: "string" | "number" | "boolean" | "object" | "array";

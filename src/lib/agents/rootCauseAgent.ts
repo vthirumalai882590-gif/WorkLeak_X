@@ -21,7 +21,7 @@ export class RootCauseAgent {
     );
     thoughtLogs.push(`[${this.name}] Executed '${historyCall.toolName}': extracted 4 handoff events across 72 hours.`);
 
-    // Call WorkLeak root cause engine
+    // Call WorkFlowLeak root cause engine
     const { result: rcResult, toolCall: rcCall } = await mcpRegistry.executeTool(
       "workleak_get_root_cause",
       { signalId: signal.signalId },
@@ -64,7 +64,7 @@ export class RootCauseAgent {
       affectedTeams: ["IT Operations", "Engineering", "Security"],
       recommendedFix: "Automate VPN request routing: bypass Tier-1 triage and assign directly to IT Access Team.",
       beforeWorkflowDescription: "Employee → Tier-1 Queue → Manager Inbox → General IT Helpdesk → Manual Reassignment (72 hours elapsed).",
-      afterWorkflowDescription: "Employee → WorkLeak Access Agent → Policy Auto-Validation → IT Access Team Fast-Lane (12 hours resolution).",
+      afterWorkflowDescription: "Employee → WorkFlowLeak Access Agent → Policy Auto-Validation → IT Access Team Fast-Lane (12 hours resolution).",
       createdAt: new Date().toISOString(),
     };
 

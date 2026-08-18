@@ -1,4 +1,4 @@
-# WorkLeak EX
+# WorkFlowLeak EX
 
 **Autonomous Employee Experience Intelligence & Action Platform**  
 *Built for The Great Agent Hackathon — Track 1: Customer & Employee Experience*
@@ -9,9 +9,9 @@
 
 Organizations operate through fragmented, siloed tools—**Freshservice, Freshdesk, Jira, GitHub, Slack, and Google Calendar**. When processes stall, employees suffer in silence, losing productive hours to queue delays, ping-pong handoffs, and meeting drag.
 
-**WorkLeak** is the underlying workplace friction intelligence engine that detects operational drag and calculates deduplicated waste.
+**WorkFlowLeak** is the underlying workplace friction intelligence engine that detects operational drag and calculates deduplicated waste.
 
-**WorkLeak EX** is the autonomous agentic platform built on top of WorkLeak intelligence. It transforms passive operational reporting into a closed-loop autonomous system:
+**WorkFlowLeak EX** is the autonomous agentic platform built on top of WorkFlowLeak intelligence. It transforms passive operational reporting into a closed-loop autonomous system:
 
 $$\textbf{SENSE} \longrightarrow \textbf{UNDERSTAND} \longrightarrow \textbf{DECIDE} \longrightarrow \textbf{ACT} \longrightarrow \textbf{VERIFY} \longrightarrow \textbf{LEARN} \longrightarrow \textbf{SENSE}$$
 
@@ -26,7 +26,7 @@ $$\textbf{SENSE} \longrightarrow \textbf{UNDERSTAND} \longrightarrow \textbf{DEC
 
 ## 2. Multi-Agent System Architecture
 
-WorkLeak EX coordinates four specialized TypeScript agents via a central orchestrator:
+WorkFlowLeak EX coordinates four specialized TypeScript agents via a central orchestrator:
 
 ```
                             EMPLOYEE / TELEMETRY SIGNAL
@@ -70,11 +70,11 @@ WorkLeak EX coordinates four specialized TypeScript agents via a central orchest
 
 ## 3. Capability Status Inventory (Real vs. Simulated vs. Projected)
 
-WorkLeak EX maintains complete technical transparency regarding implemented vs. prototype features:
+WorkFlowLeak EX maintains complete technical transparency regarding implemented vs. prototype features:
 
 | Component | Status | Implementation Details |
 | :--- | :--- | :--- |
-| **WorkLeak Heuristics Engine** | **REAL / IMPLEMENTED** | Heuristic leak detection, adjusted waste formulas, CSV parsing, Firestore reports. |
+| **WorkFlowLeak Heuristics Engine** | **REAL / IMPLEMENTED** | Heuristic leak detection, adjusted waste formulas, CSV parsing, Firestore reports. |
 | **Multi-Agent Orchestration** | **REAL / IMPLEMENTED** | 4 genuine TypeScript agents + orchestrator with real-time thought callbacks. |
 | **Deterministic EX Score** | **REAL / IMPLEMENTED** | Mathematical model across 5 weighted dimensions (Velocity, Handoffs, Ownership, Rework, Meetings). |
 | **Governance & Approval Queue** | **REAL / IMPLEMENTED** | Policy engine, risk classification, and interactive human-in-the-loop modal. |
@@ -87,7 +87,7 @@ WorkLeak EX maintains complete technical transparency regarding implemented vs. 
 ## 4. Freshworks Agent Studio & MCP Integration
 
 ### A. Freshworks Agent Studio Action Provider
-WorkLeak EX defines four standard action contracts for Freshworks Agent Studio:
+WorkFlowLeak EX defines four standard action contracts for Freshworks Agent Studio:
 1. `workleak_detect_friction`: Invoked to detect SLA drag and ticket ping-pong.
 2. `workleak_get_root_cause`: Isolates queue routing bottlenecks from audit trails.
 3. `workleak_execute_resolution`: Executes group reassignments, priority elevation, and notifications.

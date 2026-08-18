@@ -39,7 +39,7 @@ export class ResolutionAgent {
         priority: 3, // High
         notifyRequester: true,
         requesterMessage: "Your VPN access request has been escalated to the IT Access Team. Expected completion: within 12 hours.",
-        internalAuditNote: "WorkLeak EX detected 72h routing stall and 4 handoffs. Automatically routed under Standard Developer Access policy.",
+        internalAuditNote: "WorkFlowLeak EX detected 72h routing stall and 4 handoffs. Automatically routed under Standard Developer Access policy.",
       },
       risk: "LOW",
       requiresApproval: false,

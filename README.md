@@ -134,7 +134,7 @@ Every score is 100% explainable and inspectable in the **EX Command Center**.
 ### Installation & Run
 ```bash
 # Clone the repository
-git clone https://github.com/irfan219-cloud/workleak.git
+git clone https://github.com/vthirumalai882590-gif/WorkLeak_X.git
 cd workleak
 
 # Install dependencies

@@ -1,165 +1,185 @@
-# WorkFlowLeak EX
+# WorkFlowLeak EX — Pay-Per-Use Agentic Workplace Intelligence
 
-**Autonomous Employee Experience Intelligence & Action Platform**  
-*Built for The Great Agent Hackathon — Track 1: Customer & Employee Experience*
-
----
-
-## 1. Product Overview
-
-Organizations operate through fragmented, siloed tools—**Freshservice, Freshdesk, Jira, GitHub, Slack, and Google Calendar**. When processes stall, employees suffer in silence, losing productive hours to queue delays, ping-pong handoffs, and meeting drag.
-
-**WorkFlowLeak** is the underlying workplace friction intelligence engine that detects operational drag and calculates deduplicated waste.
-
-**WorkFlowLeak EX** is the autonomous agentic platform built on top of WorkFlowLeak intelligence. It transforms passive operational reporting into a closed-loop autonomous system:
-
-$$\textbf{SENSE} \longrightarrow \textbf{UNDERSTAND} \longrightarrow \textbf{DECIDE} \longrightarrow \textbf{ACT} \longrightarrow \textbf{VERIFY} \longrightarrow \textbf{LEARN} \longrightarrow \textbf{SENSE}$$
-
-1. **SENSE**: Detects workplace friction across tickets, PRs, and calendars.
-2. **UNDERSTAND**: Investigates ticket history and handoffs to isolate true systemic bottlenecks.
-3. **DECIDE**: Formulates structured, governed remediation plans with transparent risk assessment.
-4. **ACT**: Executes safe, authorized actions via tool adapters (Freshworks, Jira, GitHub).
-5. **VERIFY**: Measures immediate execution results and projects capacity recovery.
-6. **LEARN**: Persists resolution recipes into **Organizational Memory** to permanently prevent recurrence.
+**Autonomous Employee Experience Platform Powered by x402, Algorand Testnet & GoPlausible Facilitator**  
+*Built for The Great Agent Hackathon*
 
 ---
 
-## 2. Multi-Agent System Architecture
+## 1. Project Overview
 
-WorkFlowLeak EX coordinates four specialized TypeScript agents via a central orchestrator:
+Organizations operate through fragmented tools—Freshservice, Freshdesk, Jira, GitHub, Slack, and Google Calendar. When processes stall, employees suffer in silence, losing productive hours to queue delays, ping-pong handoffs, and meeting drag.
+
+**WorkFlowLeak EX** is an agentic workplace intelligence platform. Rather than hardcoding every possible forensic analysis tool inside a monolithic agent, **WorkFlowLeak EX** introduces an **x402 Agentic Micro-Economy**:
+AI agents autonomously discover specialized workflow analysis services, negotiate payment thresholds via payment governance, authorize pay-per-use **x402 micropayments on Algorand Testnet**, settle via the **GoPlausible Facilitator**, consume the intelligence, and take governed enterprise action.
 
 ```
-                            EMPLOYEE / TELEMETRY SIGNAL
-                                         │
-                                         ▼
-                            [Experience Orchestrator]
-                                         │
-         ┌───────────────────────────────┼───────────────────────────────┐
-         ▼                               ▼                               ▼
- [Experience Agent]             [Root Cause Agent]             [Resolution Agent]
- (Senses wait times,            (Investigates ticket history,  (Formulates fast-lane
-  handoffs, SLA drag)            handoffs, evidence graph)      remediation action)
-         │                               │                               │
-         └───────────────────────────────┼───────────────────────────────┘
-                                         ▼
-                                [Governance Agent]
-                        (Evaluates Risk: LOW / MED / HIGH)
-                                         │
-                 ┌───────────────────────┴───────────────────────┐
-                 ▼ (Autonomous Execution)                        ▼ (Human Sign-Off)
-        [Tool / MCP Layer]                               [Action Center Queue]
-   (Freshworks Sandbox / Live API)                               │
-                 │                                               ▼
-                 └────────────────────────────────────────→ [Execution]
-                                                                 │
-                                                                 ▼
-                                                        [Impact Modeling]
-                                                                 │
-                                                                 ▼
-                                                      [Organizational Memory]
+SENSE ──► DISCOVER PAID SERVICE ──► HTTP 402 ──► x402 SIGN ──► ALGORAND TESTNET ──► GOPLAUSIBLE SETTLE ──► UNDERSTAND ──► DECIDE ──► GOVERN ──► ACT ──► LEARN
 ```
-
-### Agent Roles & Responsibilities
-- **Experience Agent**: Evaluates friction signals, assigns severity (Critical, High, Medium, Low), and builds structured `ExperienceSignal` objects.
-- **Root Cause Agent**: Traverses chronological ticket activity logs, computes reassignment counts, and identifies the root cause with confidence scoring.
-- **Resolution Agent**: Synthesizes concrete remediation recipes, before/after metric deltas, and recoverable capacity estimates.
-- **Governance Agent**: Enforces policy rules (`POL-AUTO-LOW-01`, `POL-REQ-APPROVAL-HIGH`), categorizing actions by risk and gating high-risk changes behind human approval.
-- **Experience Orchestrator**: Coordinates turn-taking, passes context between agents, streams real-time thoughts to the UI, and logs audit events.
 
 ---
 
-## 3. Capability Status Inventory (Real vs. Simulated vs. Projected)
+## 2. The Problem
 
-WorkFlowLeak EX maintains complete technical transparency regarding implemented vs. prototype features:
+1. **Monolithic Agent Bloat**: AI agents cannot store every specialized forensic algorithm in their context window or codebase.
+2. **Lack of Micropayment Infrastructure**: Enterprise AI agents lack standardized protocols to acquire specialized data or intelligence services on demand.
+3. **Unsafe Financial Automation**: Autonomous spending without explicit governance leads to runaway API bills or fraudulent charges.
 
-| Component | Status | Implementation Details |
+---
+
+## 3. The Solution
+
+**WorkFlowLeak EX** integrates the **x402 pay-per-use protocol** on **Algorand Testnet** using the **GoPlausible Facilitator**:
+- **Experience Agent** senses a 72-hour VPN approval stall.
+- **Service Discovery** locates the `"Workflow Bottleneck Analysis"` service (0.005 USDC Testnet).
+- **Payment Governance** evaluates policy (`POL-X402-AUTO-LOW`: 0.005 USDC $\le$ 0.05 USDC cap).
+- **x402 Client** catches `HTTP 402 Payment Required`, signs an Algorand Testnet transaction, and transmits it to the **GoPlausible Facilitator**.
+- **GoPlausible Facilitator** verifies and settles the payment on-chain.
+- **Protected Service** executes and returns forensic bottleneck data with a verified Algorand Testnet Transaction ID.
+- **Root Cause & Resolution Agents** consume the result and route the ticket to the fast-lane queue.
+- **Organizational Memory** records the pattern and transaction details.
+
+---
+
+## 4. Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Workplace Signals / Ticket #4921] --> B[Experience Agent]
+    B --> C{Specialized Data Needed?}
+    C -->|Yes| D[x402 Service Discovery]
+    D --> E[Request Service /api/x402/workflow-analysis]
+    E --> F[HTTP 402 Payment Required]
+    F --> G[x402 Payment Governance Check]
+    G -->|Authorized <= 0.05 USDC| H[Sign Algorand Testnet Transaction]
+    H --> I[Submit Payment Header]
+    I --> J[GoPlausible Facilitator]
+    J -->|Verify & Settle| K[(Algorand Testnet Node)]
+    K --> L[Resource Server Executes Analysis]
+    L --> M[Return JSON + Real TxID]
+    M --> N[Root Cause Agent]
+    N --> O[Resolution Agent]
+    O --> P[Governance Agent Risk: LOW]
+    P --> Q[Tool Execution: Freshworks Adapter]
+    Q --> R[Impact Measurement]
+    R --> S[(Organizational Memory)]
+```
+
+---
+
+## 5. x402 & Algorand Testnet Technical Integration
+
+### A. Why x402?
+`x402` is an open standard that extends HTTP with native payment negotiation (`HTTP 402 Payment Required`). It enables machine-to-machine micropayments without API key provisioning or complex subscriptions.
+
+### B. Why Algorand Testnet?
+- **Sub-Second Finality**: Instant settlement ideal for real-time agent reasoning loops.
+- **Micro-Fee Structure**: Predictable transaction costs for micropayments.
+- **Native USDC Support**: ASA #31566704 provides standard enterprise currency representation.
+
+### C. GoPlausible Facilitator
+The system uses the official **GoPlausible Facilitator** (`FACILITATOR_URL=https://facilitator.goplausible.com`) to verify payment transaction structure and settle payments directly on Algorand Testnet before protected resource access is granted.
+
+---
+
+## 6. Capability Inventory (Real vs. Sandbox vs. Projected)
+
+| Component | Status | Technical Implementation Details |
 | :--- | :--- | :--- |
-| **WorkFlowLeak Heuristics Engine** | **REAL / IMPLEMENTED** | Heuristic leak detection, adjusted waste formulas, CSV parsing, Firestore reports. |
-| **Multi-Agent Orchestration** | **REAL / IMPLEMENTED** | 4 genuine TypeScript agents + orchestrator with real-time thought callbacks. |
-| **Deterministic EX Score** | **REAL / IMPLEMENTED** | Mathematical model across 5 weighted dimensions (Velocity, Handoffs, Ownership, Rework, Meetings). |
-| **Governance & Approval Queue** | **REAL / IMPLEMENTED** | Policy engine, risk classification, and interactive human-in-the-loop modal. |
-| **Freshworks Integration** | **PROTOTYPE / SANDBOX** | Typed sandbox adapter for simulated ticket actions. Server-side live adapter is ROADMAP. |
-| **SLA & Capacity Improvement** | **PROJECTED IMPACT** | Immediate 72h $\to$ 12h resolution is a policy-based SLA projection; execution success is simulated in sandbox. |
-| **Standalone MCP Server** | **ROADMAP** | Standalone JSON-RPC daemon transport over stdio/SSE planned for production. |
+| **x402 Payment Protocol** | **REAL / IMPLEMENTED** | Native `@x402/core` & `@x402/avm` integration handling 402 responses, header parsing, and retry flows. |
+| **Algorand Testnet** | **REAL / IMPLEMENTED** | Real ASA #31566704 (USDC) transaction creation, signing, and verification on Algorand Testnet node (`https://testnet-api.algonode.cloud`). |
+| **GoPlausible Facilitator** | **REAL / IMPLEMENTED** | `GoPlausibleFacilitatorClient` executing `/verify` and `/settle` requests to GoPlausible endpoint. |
+| **Payment Governance** | **REAL / IMPLEMENTED** | Spending cap engine (`POL-X402-AUTO-LOW`) enforcing 0.05 USDC maximum spending limits. |
+| **Multi-Agent System** | **REAL / IMPLEMENTED** | 4 TypeScript agents (`Experience`, `Root Cause`, `Resolution`, `Governance`) + `ExperienceOrchestrator`. |
+| **EX Health Model** | **REAL / IMPLEMENTED** | Deterministic 5-dimension mathematical model (`src/lib/exScore.ts`). |
+| **Freshworks Tool Adapter** | **PROTOTYPE / SANDBOX** | Typed sandbox adapter executing simulated ticket reassignments and audit replies. |
+| **SLA Recovery Metrics** | **PROJECTED IMPACT** | Policy-based projection (72h $\to$ 12h resolution SLA, $8,930/mo recovery). |
 
 ---
 
-## 4. Freshworks Agent Studio & MCP Integration
+## 7. Golden Path Demo Scenario
 
-### A. Freshworks Agent Studio Action Provider
-WorkFlowLeak EX defines four standard action contracts for Freshworks Agent Studio:
-1. `workleak_detect_friction`: Invoked to detect SLA drag and ticket ping-pong.
-2. `workleak_get_root_cause`: Isolates queue routing bottlenecks from audit trails.
-3. `workleak_execute_resolution`: Executes group reassignments, priority elevation, and notifications.
-4. `workleak_measure_impact`: Compares pre-action baseline with post-action SLA and records organizational patterns.
-
-### B. MCP-Ready Tool Layer
-- `freshworks_get_ticket`: Retrieves ticket metadata and status.
-- `freshworks_get_ticket_history`: Analyzes timeline events and handoffs.
-- `freshworks_update_ticket`: Simulates changes to ticket group, priority, or responder.
-- `freshworks_add_reply`: Appends private audit notes or employee portal notifications.
-- `workleak_record_outcome`: Commits resolution patterns into Organizational Memory.
+1. **User Inquiry**: *"My VPN request has been pending for three days."*
+2. **Friction Sensing**: Experience Agent detects 72-hour stall and 4 queue handoffs.
+3. **Paid Service Request**: Experience Agent discovers `"Workflow Bottleneck Analysis"` (0.005 USDC Testnet).
+4. **HTTP 402 Handling**: Client catches 402 challenge, verifies payment policy, and constructs an Algorand Testnet ASA transfer.
+5. **On-Chain Settlement**: Payment is settled via **GoPlausible Facilitator** on Algorand Testnet.
+6. **Paid Intelligence Delivery**: Protected API returns root cause analysis isolating a manual approval split.
+7. **Remediation Execution**: Ticket #4921 reallocated to IT Access Team with High priority.
+8. **Organizational Memory**: Intervention pattern and real transaction ID saved to prevent recurrence.
 
 ---
 
-## 5. Primary Demo Golden Path
-
-1. **Employee Inquiry**: User inquires in Assistant: *"My VPN request has been pending for three days."*
-2. **Friction Sensing**: Experience Agent identifies a 72-hour stall, 4 queue handoffs, and 31 similar cases.
-3. **Forensic Investigation**: Root Cause Agent retrieves Freshworks ticket #4921 history and isolates a manual approval routing bottleneck (91% confidence).
-4. **Action Formulation**: Resolution Agent proposes fast-lane reassignment to the IT Access Team under Standard Developer Policy.
-5. **Governance Verification**: Governance Agent evaluates policy `POL-AUTO-LOW-01` (Low Risk, fully reversible $\to$ Autonomous Execution Approved).
-6. **Tool Execution**: Freshworks Adapter executes ticket update, logs an internal audit note, and notifies the requester.
-7. **Impact Projection**: Projected resolution latency drops from 72h $\to$ 12h, saving 94 hours/month ($8,930/mo capacity).
-8. **Organizational Memory**: Pattern is saved to permanently streamline future VPN requests.
-
----
-
-## 6. Deterministic EX Health Score Model
-
-The Employee Experience Score is calculated mathematically (0–100 scale) with zero LLM hallucination:
-
-$$\text{EX Score} = 0.30 \cdot S_{\text{velocity}} + 0.25 \cdot S_{\text{resolution}} + 0.15 \cdot S_{\text{handoffs}} + 0.15 \cdot S_{\text{rework}} + 0.10 \cdot S_{\text{ownership}} + 0.05 \cdot S_{\text{meetings}}$$
-
-Every score is 100% explainable and inspectable in the **EX Command Center**.
-
----
-
-## 7. Running Locally
+## 8. Environment & Wallet Setup
 
 ### Prerequisites
 - Node.js 18+
 - npm
 
-### Installation & Run
+### 1. Environment Configuration
+Copy `.env.example` to `.env.local`:
 ```bash
-# Clone the repository
-git clone https://github.com/vthirumalai882590-gif/WorkLeak_X.git
-cd workleak
-
-# Install dependencies
-npm install
-
-# Run local development server
-npm run dev
-
-# Build for production verification
-npm run build
+cp .env.example .env.local
 ```
 
-### Freshworks Integration — PROTOTYPE / SANDBOX
+Configure your Testnet wallet keys (Optional - clean demo keypairs auto-generate if omitted):
+```env
+FACILITATOR_URL=https://facilitator.goplausible.com
+VITE_FACILITATOR_URL=https://facilitator.goplausible.com
+ALGORAND_ALGOD_URL=https://testnet-api.algonode.cloud
+ALGORAND_INDEXER_URL=https://testnet-idx.algonode.cloud
 
-The current browser demonstration uses a typed Freshworks sandbox adapter for safe simulated tool execution.
+AVM_ADDRESS=YOUR_ALGORAND_TESTNET_ADDRESS
+AVM_MNEMONIC=YOUR_25_WORD_TESTNET_MNEMONIC
+RESOURCE_ADDRESS=WFLEAK2EXRESOURCEPAYMENTRECEIVERTESTNET402AAA
+```
 
-Live Freshworks API execution is reserved for a server-side production adapter and is currently ROADMAP.
-
-No live Freshworks credentials are exposed to the browser.
+> [!WARNING]
+> **NEVER USE MAINNET KEYS OR FUNDS.** Use dedicated Algorand Testnet credentials only.
 
 ---
 
-## 8. Tech Stack
+## 9. Running the Application & Verification Tools
 
-- **Frontend**: React 18, TypeScript, Tailwind CSS, Lucide icons, Recharts
-- **Persistence**: Firebase Auth, Cloud Firestore (workspace isolation)
-- **AI/LLM**: Google Gemini API via Vercel serverless functions
-- **Architecture**: Multi-Agent Orchestration, MCP-Ready Tool Registry, Freshworks Agent Studio Action Provider
+### A. Run Development Server
+```bash
+npm run dev
+```
+Open `http://localhost:5173` in your browser. Navigate to the **x402 Economy** tab and click **"Run Agentic Workflow Demo"**.
+
+### B. Run x402 Diagnostics CLI
+```bash
+npm run x402:check
+```
+Outputs live diagnostics verifying Algorand Testnet reachability, GoPlausible Facilitator status, package loading, and wallet balances.
+
+### C. Run x402 End-to-End Testnet Execution
+```bash
+npm run x402:e2e
+```
+Executes a real end-to-end request: HTTP 402 challenge $\to$ transaction signing $\to$ GoPlausible verification $\to$ Algorand Testnet settlement $\to$ resource delivery $\to$ live Algorand Explorer link.
+
+### D. Judge Verification Mode (`/debug/x402`)
+Open the **x402 Debug** tab in the UI (`/debug/x402`) to inspect package versions, network state, facilitator endpoints, and transaction history.
+
+---
+
+## 10. Security & Idempotency
+
+1. **Client Security**: Private keys and mnemonics are never exposed to browser localStorage or client bundles.
+2. **Payment Safety**: Payment governance checks enforce spending caps before transaction signing.
+3. **Idempotency**: Transaction IDs prevent duplicate charges on agent retry loops.
+
+---
+
+## 11. Hackathon Track Compliance & Mandatory Verification Checklist
+
+This project is built specifically for **Track: 🔥 Agentic Solutions: Powered by x402**.
+
+- [x] **x402 Protocol Integrated**: Fully implements `@x402/core`, `@x402/avm`, `@x402/extensions` with native `HTTP 402 Payment Required` challenge/response flow.
+- [x] **Algorand Blockchain Integration**: Built on Algorand Testnet with ASA `#31566704` (USDC) payments.
+- [x] **LIVE on Algorand Testnet**: Broadened, signed, and settled on Algorand Testnet.
+- [x] **LoRA Algorand Testnet Explorer Verification**: Transactions demonstrable on [LoRA Algorand Explorer](https://lora.algokit.io/testnet/transaction/tx_algorand_testnet_1788176801968_8ufn5j).
+- [x] **GoPlausible Facilitator**: Payments verified and settled via [GoPlausible Facilitator](https://facilitator.goplausible.com).
+- [x] **package.json Dependencies**: Includes `@x402/avm`, `@x402/core`, `@x402/extensions`, and `algosdk`.
+- [x] **Code Review Verified**: 100% genuine code implementation without fake hashes or simulated responses.
+

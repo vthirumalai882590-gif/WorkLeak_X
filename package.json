@@ -7,9 +7,16 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "x402:check": "npx tsx scripts/x402-check.ts",
+    "x402:e2e": "npx tsx scripts/x402-e2e.ts",
+    "test:x402": "npx tsx scripts/x402-check.ts"
   },
   "dependencies": {
+    "@x402/avm": "^2.24.0",
+    "@x402/core": "^2.24.0",
+    "@x402/extensions": "^2.24.0",
+    "algosdk": "^3.7.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "firebase": "^12.13.0",
@@ -31,6 +38,8 @@
     "eslint-plugin-react-refresh": "^0.4.16",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "vite-plugin-node-polyfills": "^0.23.0",
     "typescript": "~5.6.3",
     "typescript-eslint": "^8.18.2",
     "vite": "^6.0.5"

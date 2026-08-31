@@ -126,6 +126,18 @@ export interface ActionOutcome {
   employeeImpact: string;
   businessImpact: string;
   success: boolean;
+  x402Payment?: {
+    protocol: string;
+    network: string;
+    verified: boolean;
+    settled: boolean;
+    transactionId: string;
+    amountUSDC: number;
+    assetId: number | string;
+    facilitatorUrl: string;
+    explorerUrl: string;
+    timestamp: string;
+  };
 }
 
 export interface AgentThought {
@@ -159,5 +171,17 @@ export interface AgentRun {
     approvedAutomatically: boolean;
     approvalRequired: boolean;
     policyReason: string;
+  };
+  x402Payment?: {
+    protocol: string;
+    network: string;
+    verified: boolean;
+    settled: boolean;
+    transactionId: string;
+    amountUSDC: number;
+    assetId: number | string;
+    facilitatorUrl: string;
+    explorerUrl: string;
+    timestamp: string;
   };
 }

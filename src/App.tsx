@@ -40,6 +40,8 @@ import {
   UserCircle,
   Workflow,
   Wrench,
+  Coins,
+  Terminal,
 } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
@@ -96,6 +98,8 @@ import { ImpactView } from "./components/views/ImpactView";
 import { PlaygroundView } from "./components/views/PlaygroundView";
 import { IntegrationsView } from "./components/views/IntegrationsView";
 import { FigmaPrototypeView } from "./components/views/FigmaPrototypeView";
+import { X402EconomyView } from "./components/views/X402EconomyView";
+import { DebugX402View } from "./components/views/DebugX402View";
 import type {
   DataType,
   LeakCategory,
@@ -113,6 +117,8 @@ import type {
 type View =
   | "overview"
   | "assistant"
+  | "x402_economy"
+  | "x402_debug"
   | "friction"
   | "root_cause"
   | "action_center"
@@ -759,6 +765,10 @@ function App() {
               />
             )}
 
+            {view === "x402_economy" && <X402EconomyView />}
+
+            {view === "x402_debug" && <DebugX402View />}
+
             {view === "friction" && (
               <FrictionView
                 signals={experienceSignals}
@@ -1007,6 +1017,20 @@ const sidebarSections: SidebarSection[] = [
         subtitle: "Conversational intake",
         icon: Bot,
         badge: "AI Agent",
+      },
+      {
+        id: "x402_economy",
+        label: "x402 Economy",
+        subtitle: "Algorand Testnet Micropayments",
+        icon: Coins,
+        badge: "x402",
+      },
+      {
+        id: "x402_debug",
+        label: "x402 Debug",
+        subtitle: "Verification & Inspector",
+        icon: Terminal,
+        badge: "Debug",
       },
     ],
   },
